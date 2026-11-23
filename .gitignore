@@ -1,0 +1,43 @@
+# Secrets & local environment
+.env
+.env.*
+!.env.example
+*secret*
+*token*.json
+*.pem
+*.key
+*_ed25519*
+.tools/
+
+# Unpublished manuscripts & raw experiment archives
+paper/
+backups/
+runs*/
+RESULTS_*.md
+
+# Medical datasets & model checkpoints
+data/
+nnunet_data/
+*.nii
+*.nii.gz
+*.h5
+*.npz
+*.npy
+*.b2nd
+*.pth
+*.pt
+*.safetensors
+*.tar*
+*.zip
+
+# Python & tooling artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+dist/
+build/
+.venv/
+venv/
+.worktrees/
