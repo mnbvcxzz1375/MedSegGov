@@ -1,0 +1,226 @@
+{
+  "suite_id": "amos_3d_fullsup_100p",
+  "distance_unit": "voxels",
+  "evaluation_protocol": {
+    "protocol_id": "amos_3d_fullsup_100p",
+    "dataset_name": "AMOS",
+    "class_names": {
+      "1": "Spleen",
+      "2": "RightKidney",
+      "3": "LeftKidney",
+      "4": "Gallbladder",
+      "5": "Esophagus",
+      "6": "Liver",
+      "7": "Stomach",
+      "8": "Aorta",
+      "9": "Postcava",
+      "10": "Pancreas",
+      "11": "RightAdrenal",
+      "12": "LeftAdrenal",
+      "13": "Duodenum",
+      "14": "Bladder",
+      "15": "Prostate_Uterus"
+    },
+    "statistical_unit": "patient",
+    "aggregation_order": "per_case_per_class_then_macro",
+    "empty_gt_rules": {
+      "both_empty": "ignore_in_macro_with_record",
+      "fp_on_empty_gt": "zero_dice_record_fp",
+      "fn_empty_pred": "zero_dice_max_distance_penalty",
+      "unannotated_ignore": "mask_out_exclude_from_stats",
+      "missing_or_corrupt": "raise_eval_error_never_skip"
+    },
+    "boundary_band_voxels": 2,
+    "metrics": [
+      "dice",
+      "hd95_voxels",
+      "nsd_voxels",
+      "fp",
+      "fn",
+      "precision",
+      "recall"
+    ],
+    "eval_tiers": [
+      "train_monitor",
+      "control_dev",
+      "sealed_test"
+    ],
+    "ignore_label": null
+  },
+  "stage_and_budget_policy": {
+    "check_interval_steps": 2000,
+    "warmup_steps": 6000,
+    "max_optimizer_steps": 30000,
+    "refinement_reserved_steps": 6000,
+    "k_min_coverage_steps": 2000,
+    "k_min_response_steps": 2000,
+    "renewal_multipliers": [
+      1,
+      2
+    ],
+    "k_max_steps": 4000,
+    "protected_classes": [
+      "Spleen",
+      "RightKidney",
+      "LeftKidney",
+      "Liver",
+      "Stomach",
+      "Aorta"
+    ],
+    "protection_epsilon_dice": {
+      "Spleen": 0.03,
+      "RightKidney": 0.03,
+      "LeftKidney": 0.03,
+      "Liver": 0.03,
+      "Stomach": 0.03,
+      "Aorta": 0.03
+    },
+    "local_patience": 2,
+    "min_delta_dice": 0.002,
+    "best_selection_min_delta": 0.0,
+    "enable_train_monitor_gap": true,
+    "plateau_gated_refinement": true,
+    "plateau_window_checks": 2,
+    "plateau_slope_threshold": 0.005,
+    "global_no_progress_limit": 20,
+    "max_interventions_without_gain": 20,
+    "adaptive_check_schedule": true,
+    "early_check_interval_steps": 4000,
+    "enable_two_tier_eval": false,
+    "fast_probe_max_cases": 6,
+    "teacher_readiness_gate": true,
+    "teacher_min_macro_dice": 0.25,
+    "teacher_max_mean_entropy": 0.65,
+    "convergence_early_stop": false,
+    "target_reference_dice": null,
+    "early_stop_patience_checks": 2,
+    "enable_trust_region": true,
+    "max_knob_families_per_step": 3,
+    "max_unlabeled_consistency_weight": 0.75,
+    "min_pseudo_label_threshold": 0.72,
+    "max_class_loss_weight": 1.6,
+    "max_class_sampling_weight": 2.0
+  },
+  "enable_organ_graph": true,
+  "enable_causal_memory": true,
+  "llm_agent": {
+    "provider": "bailian_token_plan",
+    "base_url": "https://api.openai.com/v1",
+    "model": "deepseek-v4.1-flash-1017",
+    "api_key_env": "MEDAGENT_API_KEY",
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "timeout_seconds": 90.0,
+    "dynamic_card_routing": true,
+    "enable_single_turn_debate": true
+  },
+  "data_split": {
+    "data_root": "./data/amos",
+    "splits_dir": "./data/amos_splits",
+    "split_tag": "100p",
+    "seed": 1234,
+    "labeled_cases": 216,
+    "unlabeled_cases": 0,
+    "control_dev_cases": 24,
+    "sealed_test_cases": 120,
+    "spacing_voxels": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "distance_unit": "voxels"
+  },
+  "training": {
+    "patch_size": [
+      96,
+      96,
+      64
+    ],
+    "batch_size": 2,
+    "base_lr": 0.001,
+    "sw_batch_size": 4,
+    "sw_overlap": 0.25,
+    "deep_supervision": true,
+    "anatomical_flip_guard": "disable_all",
+    "ssl_engine": "none",
+    "pretrained": false,
+    "enable_mirror_tta": true,
+    "train_monitor_max_cases": 12,
+    "backbone_overrides": {
+      "nnunet_resenc_3d": {
+        "base_lr": 0.001,
+        "deep_supervision": true,
+        "pretrained": false,
+        "ssl_engine": "none",
+        "train_monitor_max_cases": 12
+      }
+    }
+  },
+  "ablation_dag": {
+    "warmup_steps": 6000,
+    "main_end_step": 24000,
+    "refinement_steps": 6000,
+    "total_steps": 30000,
+    "baseline_arm": "nnunet_resenc_3d_fullsup_100p_fixed",
+    "parent_runs_root": null,
+    "trunks": {
+      "nnunet_resenc_3d_fullsup_100p_warmup": {
+        "arm": "nnunet_resenc_3d_fullsup_100p_warmup",
+        "backbone": "nnunet_resenc_3d",
+        "gpu": 0,
+        "seed": 1234,
+        "parent": null,
+        "start_step": 0,
+        "end_step": 6000,
+        "planner": "none",
+        "ssl_engine": "none",
+        "pretrained": false,
+        "deep_supervision": true
+      }
+    },
+    "arms": [
+      {
+        "name": "nnunet_resenc_3d_fullsup_100p_fixed",
+        "backbone": "nnunet_resenc_3d",
+        "gpu": 0,
+        "seed": 1234,
+        "parent": "nnunet_resenc_3d_fullsup_100p_warmup",
+        "start_step": 6000,
+        "end_step": 30000,
+        "main_planner": "none",
+        "refinement_planner": "none",
+        "ssl_engine": "none",
+        "pretrained": false,
+        "deep_supervision": true
+      },
+      {
+        "name": "nnunet_resenc_3d_fullsup_100p_agent_v4",
+        "backbone": "nnunet_resenc_3d",
+        "gpu": 1,
+        "seed": 1234,
+        "parent": "nnunet_resenc_3d_fullsup_100p_warmup",
+        "start_step": 6000,
+        "end_step": 30000,
+        "main_planner": "agent",
+        "refinement_planner": "agent",
+        "ssl_engine": "none",
+        "pretrained": false,
+        "deep_supervision": true
+      }
+    ]
+  },
+  "statistics": {
+    "n_boot": 2000,
+    "seed": 1234,
+    "alpha": 0.05,
+    "baseline_arm": "nnunet_resenc_3d_fullsup_100p_fixed",
+    "tie_tol": 1e-06,
+    "distance_unit": "voxels",
+    "contrast_pairs": [
+      [
+        "nnunet_resenc_3d_fullsup_100p_agent_v4",
+        "nnunet_resenc_3d_fullsup_100p_fixed"
+      ]
+    ]
+  }
+}

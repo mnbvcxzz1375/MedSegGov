@@ -1,0 +1,179 @@
+{
+  "protocol_id": "amos22_official_5p_standard",
+  "dataset_name": "AMOS-22 Official CT (10L + 190U -> 100 Official Validation)",
+  "amos_protocol": "amos22_official_200_100_5p",
+  "num_classes": 16,
+  "class_id_to_name": {
+    "1": "Spleen",
+    "2": "RightKidney",
+    "3": "LeftKidney",
+    "4": "Gallbladder",
+    "5": "Esophagus",
+    "6": "Liver",
+    "7": "Stomach",
+    "8": "Aorta",
+    "9": "Postcava",
+    "10": "Pancreas",
+    "11": "RightAdrenal",
+    "12": "LeftAdrenal",
+    "13": "Duodenum",
+    "14": "Bladder",
+    "15": "Prostate_Uterus"
+  },
+  "small6_classes": [
+    "Gallbladder",
+    "Esophagus",
+    "Pancreas",
+    "Duodenum",
+    "RightAdrenal",
+    "LeftAdrenal"
+  ],
+  "large6_classes": [
+    "Spleen",
+    "RightKidney",
+    "LeftKidney",
+    "Liver",
+    "Stomach",
+    "Aorta"
+  ],
+  "distance_unit": "voxels",
+  "spacing_mm": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "nsd_tolerance_mm": 2.0,
+  "exclude_asd": true,
+  "data_root": "./data/amos",
+  "backbone": "nnunet_resenc_3d",
+  "in_channels": 1,
+  "patch_size": [
+    96,
+    96,
+    64
+  ],
+  "batch_size": 2,
+  "base_lr": 0.001,
+  "weight_decay": 0.0001,
+  "lr_scheduler": "poly",
+  "lr_warmup_steps": 0,
+  "deep_supervision": true,
+  "enable_mirror_tta": false,
+  "anatomical_flip_guard": "auto",
+  "sw_batch_size": 4,
+  "sw_overlap": 0.25,
+  "num_workers": 6,
+  "pin_memory": true,
+  "persistent_workers": true,
+  "prefetch_factor": 3,
+  "eval_workers": 6,
+  "seed": 1234,
+  "max_steps": 30000,
+  "warmup_steps": 4000,
+  "segment_steps": 2000,
+  "budget": {
+    "total_steps": 30000,
+    "segment_steps": 2000,
+    "min_warmup_steps": 4000,
+    "max_boundary_emphasis_weight": 0.25,
+    "max_focus_ratio": 0.25,
+    "saturation_dev_dice_threshold": 0.78,
+    "enable_shifted_dev_audit": true,
+    "enable_train_monitor_gap": false,
+    "use_label_free_dev_proxy": true,
+    "max_refinement_ratio": 0.5,
+    "min_improvement_for_extension": 0.002,
+    "max_same_focus_streak": 3,
+    "disable_debate": false,
+    "disable_causal_memory": false,
+    "disable_rollback": false
+  },
+  "llm_agent": {
+    "provider": "bailian_token_plan",
+    "base_url": "https://api.openai.com/v1",
+    "model": "deepseek-v4.1-flash-1017",
+    "api_key_env": "MEDAGENT_API_KEY",
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "timeout_seconds": 90.0,
+    "dynamic_card_routing": true,
+    "enable_single_turn_debate": true,
+    "reasoning_effort": null
+  },
+  "default_arms": [
+    "fixed_ssl_cps",
+    "fixed_ssl_dhc",
+    "fixed_ssl_ad_mt",
+    "medagent_ad_mt_ssl_dev0_lfqe"
+  ],
+  "arms": {
+    "fixed_ssl_bcp": {
+      "display_name": "Fixed-BCP",
+      "ssl_engine": "bcp",
+      "control_dev_zero_label": true,
+      "budget_overrides": {
+        "use_label_free_dev_proxy": true,
+        "enable_train_monitor_gap": false
+      }
+    },
+    "fixed_ssl_cps": {
+      "display_name": "Fixed-CPS",
+      "ssl_engine": "cps",
+      "control_dev_zero_label": true,
+      "budget_overrides": {
+        "use_label_free_dev_proxy": true,
+        "enable_train_monitor_gap": false
+      }
+    },
+    "fixed_ssl_dhc": {
+      "display_name": "Fixed-DHC",
+      "ssl_engine": "dhc",
+      "control_dev_zero_label": true,
+      "budget_overrides": {
+        "use_label_free_dev_proxy": true,
+        "enable_train_monitor_gap": false
+      }
+    },
+    "fixed_ssl_ad_mt": {
+      "display_name": "Fixed-AD-MT",
+      "ssl_engine": "ad_mt",
+      "control_dev_zero_label": true,
+      "budget_overrides": {
+        "use_label_free_dev_proxy": true,
+        "enable_train_monitor_gap": false
+      }
+    },
+    "medagent_ad_mt_ssl_dev0_lfqe": {
+      "display_name": "MedAgent-AD-MT (dev0_lfqe)",
+      "ssl_engine": "ad_mt",
+      "control_dev_zero_label": true,
+      "budget_overrides": {
+        "use_label_free_dev_proxy": true,
+        "enable_train_monitor_gap": false
+      }
+    },
+    "medagent_dhc_ssl_dev0_lfqe": {
+      "display_name": "MedAgent-DHC (dev0_lfqe)",
+      "ssl_engine": "dhc",
+      "control_dev_zero_label": true,
+      "budget_overrides": {
+        "use_label_free_dev_proxy": true,
+        "enable_train_monitor_gap": false
+      }
+    }
+  },
+  "paired_bootstrap_contrasts": [
+    [
+      "medagent_ad_mt_ssl_dev0_lfqe",
+      "fixed_ssl_cps"
+    ],
+    [
+      "medagent_ad_mt_ssl_dev0_lfqe",
+      "fixed_ssl_dhc"
+    ],
+    [
+      "medagent_ad_mt_ssl_dev0_lfqe",
+      "fixed_ssl_ad_mt"
+    ]
+  ]
+}

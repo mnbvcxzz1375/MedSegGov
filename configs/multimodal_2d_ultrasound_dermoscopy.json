@@ -1,0 +1,321 @@
+{
+  "suite_name": "MedAgent_v61_2D_Multimodal_P32_3080",
+  "distance_unit": "pixels",
+  "distance_unit_note": "All 2D spatial distances (hd95_pixels, nsd_pixels) are measured strictly in pixels with spacing_mm=[1.0, 1.0].",
+  "tracks": {
+    "tn3k_ddti": {
+      "track_id": "tn3k_ddti",
+      "modality": "Thyroid Ultrasound",
+      "dataset_name": "TN3K",
+      "data_root": "./data/multimodal_2d/tn3k",
+      "labeled_count": 65,
+      "dev_count": 150,
+      "seed": 1234,
+      "spacing_mm": [
+        1.0,
+        1.0
+      ],
+      "distance_unit": "pixels",
+      "tta_target": "ddti",
+      "evaluation_protocol": {
+        "protocol_id": "tn3k_thyroid_2d_v61",
+        "dataset_name": "TN3K",
+        "class_names": {
+          "1": "ThyroidNodule"
+        },
+        "statistical_unit": "patient",
+        "aggregation_order": "per_case_per_class_then_macro",
+        "empty_gt_rules": {
+          "both_empty": "ignore_in_macro_with_record",
+          "fp_on_empty_gt": "zero_dice_record_fp",
+          "fn_empty_pred": "zero_dice_max_distance_penalty",
+          "unannotated_ignore": "mask_out_exclude_from_stats",
+          "missing_or_corrupt": "raise_eval_error_never_skip"
+        },
+        "nsd_tolerance_mm": 2.0,
+        "boundary_band_voxels": 2,
+        "metrics": [
+          "dice",
+          "hd95_mm",
+          "nsd_mm",
+          "fp",
+          "fn",
+          "precision",
+          "recall"
+        ],
+        "eval_tiers": [
+          "train_monitor",
+          "control_dev",
+          "sealed_test"
+        ],
+        "ignore_label": null
+      },
+      "external_cohorts": {
+        "ddti": {
+          "dataset_name": "DDTI",
+          "data_path": "./data/multimodal_2d/ddti/DDTI.zip",
+          "spacing_mm": [
+            1.0,
+            1.0
+          ],
+          "distance_unit": "pixels",
+          "evaluation_protocol": {
+            "protocol_id": "ddti_unseen_thyroid_2d_v61",
+            "dataset_name": "DDTI",
+            "class_names": {
+              "1": "ThyroidNodule"
+            },
+            "statistical_unit": "patient",
+            "aggregation_order": "per_case_per_class_then_macro",
+            "empty_gt_rules": {
+              "both_empty": "ignore_in_macro_with_record",
+              "fp_on_empty_gt": "zero_dice_record_fp",
+              "fn_empty_pred": "zero_dice_max_distance_penalty",
+              "unannotated_ignore": "mask_out_exclude_from_stats",
+              "missing_or_corrupt": "raise_eval_error_never_skip"
+            },
+            "nsd_tolerance_mm": 2.0,
+            "boundary_band_voxels": 2,
+            "metrics": [
+              "dice",
+              "hd95_mm",
+              "nsd_mm",
+              "fp",
+              "fn",
+              "precision",
+              "recall"
+            ],
+            "eval_tiers": [
+              "sealed_test"
+            ],
+            "ignore_label": null
+          }
+        }
+      }
+    },
+    "busi": {
+      "track_id": "busi",
+      "modality": "Breast Ultrasound",
+      "dataset_name": "BUSI",
+      "data_root": "./data/multimodal_2d/busi_10",
+      "labeled_count": 65,
+      "dev_count": 80,
+      "seed": 1234,
+      "spacing_mm": [
+        1.0,
+        1.0
+      ],
+      "distance_unit": "pixels",
+      "tta_target": "sealed_test",
+      "evaluation_protocol": {
+        "protocol_id": "busi_breast_2d_v61",
+        "dataset_name": "BUSI",
+        "class_names": {
+          "1": "BreastLesion"
+        },
+        "statistical_unit": "patient",
+        "aggregation_order": "per_case_per_class_then_macro",
+        "empty_gt_rules": {
+          "both_empty": "ignore_in_macro_with_record",
+          "fp_on_empty_gt": "zero_dice_record_fp",
+          "fn_empty_pred": "zero_dice_max_distance_penalty",
+          "unannotated_ignore": "mask_out_exclude_from_stats",
+          "missing_or_corrupt": "raise_eval_error_never_skip"
+        },
+        "nsd_tolerance_mm": 2.0,
+        "boundary_band_voxels": 2,
+        "metrics": [
+          "dice",
+          "hd95_mm",
+          "nsd_mm",
+          "fp",
+          "fn",
+          "precision",
+          "recall"
+        ],
+        "eval_tiers": [
+          "train_monitor",
+          "control_dev",
+          "sealed_test"
+        ],
+        "ignore_label": null
+      }
+    },
+    "isic_2017": {
+      "track_id": "isic_2017",
+      "modality": "Dermoscopy",
+      "dataset_name": "ISIC-2017",
+      "data_root": "./data/multimodal_2d",
+      "labeled_count": 100,
+      "seed": 1234,
+      "spacing_mm": [
+        1.0,
+        1.0
+      ],
+      "distance_unit": "pixels",
+      "tta_target": "sealed_test",
+      "evaluation_protocol": {
+        "protocol_id": "isic_2017_lesion_2d_v61",
+        "dataset_name": "ISIC-2017",
+        "class_names": {
+          "1": "SkinLesion"
+        },
+        "statistical_unit": "patient",
+        "aggregation_order": "per_case_per_class_then_macro",
+        "empty_gt_rules": {
+          "both_empty": "ignore_in_macro_with_record",
+          "fp_on_empty_gt": "zero_dice_record_fp",
+          "fn_empty_pred": "zero_dice_max_distance_penalty",
+          "unannotated_ignore": "mask_out_exclude_from_stats",
+          "missing_or_corrupt": "raise_eval_error_never_skip"
+        },
+        "nsd_tolerance_mm": 2.0,
+        "boundary_band_voxels": 2,
+        "metrics": [
+          "dice",
+          "hd95_mm",
+          "nsd_mm",
+          "fp",
+          "fn",
+          "precision",
+          "recall"
+        ],
+        "eval_tiers": [
+          "train_monitor",
+          "control_dev",
+          "sealed_test"
+        ],
+        "ignore_label": null
+      }
+    }
+  },
+  "stage_and_budget_policy": {
+    "check_interval_steps": 240,
+    "warmup_steps": 240,
+    "max_optimizer_steps": 1200,
+    "refinement_reserved_steps": 240,
+    "k_min_coverage_steps": 240,
+    "k_min_response_steps": 240,
+    "renewal_multipliers": [
+      1,
+      2
+    ],
+    "k_max_steps": 480,
+    "protected_classes": [],
+    "protection_epsilon_dice": {},
+    "local_patience": 2,
+    "min_delta_dice": 0.002,
+    "best_selection_min_delta": 0.0,
+    "enable_train_monitor_gap": true,
+    "plateau_gated_refinement": true,
+    "plateau_window_checks": 2,
+    "plateau_slope_threshold": 0.005,
+    "global_no_progress_limit": 10,
+    "max_interventions_without_gain": 10,
+    "adaptive_check_schedule": false,
+    "early_check_interval_steps": 240,
+    "enable_two_tier_eval": false,
+    "fast_probe_max_cases": 8,
+    "teacher_readiness_gate": true,
+    "teacher_min_macro_dice": 0.25,
+    "teacher_max_mean_entropy": 0.65,
+    "convergence_early_stop": true,
+    "target_reference_dice": 0.9,
+    "early_stop_patience_checks": 2,
+    "enable_trust_region": true,
+    "max_knob_families_per_step": 3,
+    "allow_adaptive_encoder_freeze": true,
+    "overfit_gap_freeze_threshold": 0.15
+  },
+  "llm_agent": {
+    "provider": "bailian_token_plan",
+    "base_url": "https://api.openai.com/v1",
+    "model": "deepseek-v4.1-flash-1017",
+    "api_key_env": "MEDAGENT_API_KEY",
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "timeout_seconds": 90.0,
+    "dynamic_card_routing": true,
+    "enable_single_turn_debate": true
+  },
+  "training": {
+    "img_size": [
+      352,
+      352
+    ],
+    "in_channels": 3,
+    "batch_size": 8,
+    "base_lr": 0.001,
+    "pretrained": true,
+    "amp": true,
+    "eval_at_original_size": false,
+    "enable_dev_postprocess": true,
+    "backbone_overrides": {
+      "sam2_unet": {
+        "ssl_engine": "ad_mt",
+        "batch_size": 8,
+        "base_lr": 0.001,
+        "encoder_lr_mult": 0.05,
+        "lr_warmup_steps": 120,
+        "weight_decay": 0.0001,
+        "freeze_encoder": true,
+        "deep_supervision": true,
+        "enable_mirror_tta": true
+      }
+    }
+  },
+  "backbones": [
+    "sam2_unet"
+  ],
+  "arm_roles": [
+    "fixed_sota_ssl",
+    "sota_agent_v4"
+  ],
+  "tta_ablation": {
+    "methods": [
+      "no_tta",
+      "legacy_continuous_tta",
+      "fixed_episodic_tta"
+    ],
+    "legacy_continuous_tta": {
+      "steps": 2,
+      "lr": 0.0001,
+      "rollback_margin": 0.005,
+      "min_fg_ratio": 0.001,
+      "max_fg_ratio": 0.65,
+      "adapt_norm_layers": true,
+      "adapt_adapters": false,
+      "consistency_weight": 0.5,
+      "episodic_reset": false,
+      "anchor_weight": 0.0,
+      "max_fg_ratio_rel_drift": null,
+      "min_score_gain": null
+    },
+    "fixed_episodic_tta": {
+      "steps": 2,
+      "lr": 5e-05,
+      "rollback_margin": 0.0,
+      "min_fg_ratio": 0.001,
+      "max_fg_ratio": 0.65,
+      "adapt_norm_layers": true,
+      "adapt_adapters": false,
+      "consistency_weight": 0.5,
+      "episodic_reset": true,
+      "anchor_weight": 0.05,
+      "max_fg_ratio_rel_drift": 0.25,
+      "min_score_gain": 0.0
+    }
+  },
+  "seed_causal_memory": "configs/seed_causal_memory_3d.json",
+  "statistics": {
+    "n_boot": 2000,
+    "seed": 1234,
+    "alpha": 0.05,
+    "tie_tol": 1e-06,
+    "target_dices": [
+      0.75,
+      0.8,
+      0.85
+    ]
+  }
+}

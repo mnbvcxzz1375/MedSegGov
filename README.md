@@ -5,121 +5,124 @@
 [![License](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](LICENSE)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-blue.svg)](pyproject.toml)
 [![PyTorch](https://img.shields.io/badge/PyTorch-2.1%2B-ee4c2c.svg)](https://pytorch.org/)
+[![CI](https://github.com/mnbvcxzz1375/MedSegGov/actions/workflows/ci.yml/badge.svg)](https://github.com/mnbvcxzz1375/MedSegGov/actions/workflows/ci.yml)
 
-**MedSegGov** decouples backbone segmentation operators from an exogenous **three-timescale closed-loop governance plane** — spanning training-time optimization control, cross-run causal consolidation and zero-API policy distillation, and deployment-time test-time adaptation and anatomical postprocessing.
+**MedSegGov** decouples backbone segmentation operators from an exogenous **three-timescale closed-loop governance plane** — spanning training-time optimization control, cross-run causal consolidation and abstention-aware zero-API distillation, and deployment-time shift-gated TTA and anatomical postprocessing.
 
-> **Open-Source Release Status (Batch 1 — Core Package):** The core `medseggov` facade, `medagent` governance engine, adapters, skills, synthetic quickstart, and packaging metadata are live. Unified CLI presets, sanitized benchmark configs, and CI workflows are rolling out in Batches 2–4 (see [Release Roadmap](#release-roadmap)).
+Install `medseggov` once via `pip`, then import and compose any governance module (`audit_recipe`, `SimpleTorchAdapter`, `fit_pillar_g`, `SafeTTA`, `LFQEScorer`, `DistilledGraphPlanner`, `medseggov.continual`) directly in your own project — or run end-to-end workflows via the unified `medseggov` CLI.
 
 ---
 
 ## Key Capabilities
 
-- **Exogenous Closed-Loop Training Governance (`StageAndBudgetController`)**
-  - Monitors class-wise Dice trends, boundary FP/FN ratios, SSL teacher entropy/pass rates, and train-vs-dev overfitting gaps at bounded checkpoint intervals.
-  - Enforces single-step trust regions, foreground-protected boundary emphasis, multi-organ regression protection (`protected_classes`), and exact checkpoint rollbacks (`HistoryStore`).
-- **Pre-Flight Recipe Auditor (`audit_training_recipe`)**
-  - Automatically catches low-label fine-tuning failure modes across CNN, ViT, Foundation/SAM2, and Mamba backbones (e.g., unfrozen foundation encoders, excessive ViT encoder LR multipliers, missing pretrained checkpoints) before wasting GPU hours.
-- **Label-Free Quality Estimation (`LabelFreeQualityEstimator`, LFQE)**
-  - Enables strictly zero-validation-label training governance (`dev=0`) via entropy-consistency proxies calibrated without ground-truth masks, outperforming static baselines on 3D AMOS (`0.6933` raw Dice vs `0.6876` fixed) and 2D Kvasir-SEG (`0.8443`).
-- **Causal Consolidation & Abstention-Aware Zero-API Distillation (`DistilledGraphPlanner`)**
-  - Consolidates intervention edges into role-slot-abstracted `CausalExperienceStore` templates (`PROVEN` / `CANDIDATE` / `BLOCKED`) for zero-token deterministic execution (`$0` API cost), while automatically abstaining back to live LLM reasoning when a backbone paradigm lacks `PROVEN` templates.
-- **Shift-Gated Safe Episodic TTA (`AgentTestTimeAdapter`)**
-  - Freezes convolutional/backbone weights, adapts per-case with L2 anchoring and foreground-drift guardrails (`episodic_reset=True`), and uses source-calibrated shift gates to skip >80% of in-domain frames with exact `0.00e+00` persistent drift.
-- **Pillar-G v2.1 Zero-Retrain 3D Anatomical Postprocessing (`fit_3d_anatomical_postprocess_on_control_dev`)**
-  - Combines source-dev anatomical priors, empty-GT false-positive guards, anchor-relative bounding-box coordinates, and FOV-shift fallback to slash empty-organ false positives by 53.9%–68.3% without target-domain tuning.
-- **Backbone- & Model-Agnostic Integration (`SimpleTorchAdapter`, `MedAgentCallback`)**
-  - Wraps nnU-Net v2, MONAI 3D networks, 2D SOTA backbones (SAM2-UNet, UniMatchV2-DINOv2, Polyp-PVT, VM-UNet), or any custom PyTorch training loop in minutes, compatible with multiple LLM families (DeepSeek, Qwen, GLM, or OpenAI-compatible vLLM endpoints).
+- **Composable Python Toolbox (`import medseggov as msg`)**: PEP 562 lazy loading means `import medseggov` succeeds cleanly without heavy GPU dependencies at import time and resolves bundled skills/seed memories automatically via `importlib.resources` even outside the repository tree.
+- **Pre-Flight Recipe Auditor (`medseggov audit` / `audit_recipe`)**: Catches low-label fine-tuning failure modes across CNN, ViT, Foundation/SAM2, and Mamba backbones (unfrozen encoders, excessive ViT LR multipliers, low decoder LR, small input resolution) before spending GPU hours.
+- **Exogenous Closed-Loop Training Governance (`StageAndBudgetController`)**: Monitors per-class Dice trends, boundary FP/FN ratios, SSL teacher entropy, and train-vs-dev gaps; enforces single-step trust regions, protected-organ constraints, and exact checkpoint rollbacks.
+- **Label-Free Quality Estimation (`LabelFreeQualityEstimator` / `LFQEScorer`, `--lfqe`)**: Enables zero-validation-label training governance (`dev = 0`) using entropy-consistency proxies calibrated without ground-truth masks.
+- **Causal Consolidation, SkeMex Utility Gating & Zero-API Distillation (`DistilledGraphPlanner`, `--abstain`)**: Consolidates episode trajectories into `CausalExperienceStore` templates (`PROVEN` / `CANDIDATE` / `BLOCKED`) and `CardUtilityRegistry` scores, supporting `$0` API distilled planning inside proven paradigms with automatic abstention to live LLM reasoning outside them.
+- **Shift-Gated Safe Episodic TTA (`AgentTestTimeAdapter` / `SafeTTA`)**: Freezes backbone weights, adapts per-case with L2 anchoring and foreground-drift guards (`episodic_reset=True`), and skips >80% of in-domain frames with exact `0.00e+00` persistent drift.
+- **Pillar-G v2.1 Zero-Retrain 3D Anatomical Postprocessing (`medseggov postproc fit/apply`, `fit_pillar_g`)**: Combines source-dev anatomical priors, empty-GT FP guards, anchor-organ protection, and FOV-shift LCC fallback to cut empty-organ CT false positives by 53.9%–68.3%.
+- **Continual New-Organ Anti-Forgetting (`medseggov.continual`)**: MiB classification-head expansion, unbiased marginalized KD loss, old-organ pseudo-label completion, and bottleneck adapters to add new organs onto pretrained weights without catastrophic forgetting.
 
 ---
 
 ## Installation
 
-Install directly from source (`pip`-ready editable or standard wheel install):
+Install directly from GitHub (or local source) into any Python >=3.10 environment:
 
 ```bash
+# Core lightweight control plane & CLI (pydantic, numpy, httpx)
+pip install "medseggov @ git+https://github.com/mnbvcxzz1375/MedSegGov.git"
+
+# Complete 2D + 3D + MONAI + nnU-Net v2 stack
+pip install "medseggov[all] @ git+https://github.com/mnbvcxzz1375/MedSegGov.git"
+
+# Or for local editable development:
 git clone https://github.com/mnbvcxzz1375/MedSegGov.git
 cd MedSegGov
-
-# Core control plane + CLI (pydantic, numpy, httpx)
-pip install -e .
-
-# With PyTorch
-pip install -e ".[torch]"
-
-# 2D vision backbones (timm, Pillow, imageio, SciPy)
-pip install -e ".[2d]"
-
-# 3D MONAI backbones + NIfTI + SciPy
-pip install -e ".[monai]"
-
-# 3D nnU-Net v2 backend
-pip install -e ".[nnunet]"
-
-# Complete multi-backbone stack (2D + 3D MONAI + nnU-Net v2 + HDF5)
-pip install -e ".[all]"
+pip install -e ".[all]"   # or .[torch], .[2d], .[monai], .[nnunet], .[dev]
 ```
 
-Configure LLM credentials only if using live API planning (zero-API rule, LFQE, and distilled modes require no key):
+Configure LLM credentials only if using live API planning (`rule`, `ssl_rule`, `distilled`, `lfqe`, and `postproc` require no API key):
 
 ```bash
 cp .env.example .env
-# Edit MEDAGENT_BASE_URL, MEDAGENT_MODEL, and MEDAGENT_API_KEY as needed
+# Edit MEDAGENT_BASE_URL, MEDAGENT_MODEL, and MEDAGENT_API_KEY
 ```
 
 ---
 
-## Quickstart
-
-### 1. Environment Health Check (CLI)
+## Quickstart: Unified CLI (`medseggov`)
 
 ```bash
+# 1. Inspect environment, CUDA, installed backbones, bundled skills & seed memory
 medseggov doctor
-# or
-python -m medseggov doctor
+
+# 2. Pre-flight audit before GPU training
+medseggov audit --backbone sam2_unet --img-size 352 --labeled-count 65 \
+  --freeze-encoder --encoder-lr-mult 0.05 --base-lr 0.001 --pretrained
+
+# Or audit a full sanitized benchmark config:
+medseggov audit --config configs/polyp_2d_v6_352_crosscenter.json
+
+# 3. Run the 20-second zero-download synthetic 3D multi-organ demo
+medseggov demo
+
+# 4. Zero-retrain 3D Pillar-G v2.1 postprocessing on any directory of .nii.gz/.npz/.npy masks
+medseggov postproc fit --pred-dir ./dev_preds --gt-dir ./dev_gts --output ./pillar_g.json
+medseggov postproc apply --pred-dir ./test_preds --policy ./pillar_g.json --output-dir ./clean_preds
+
+# 5. Auto-plan & governed training (with LFQE, Pillar-G, abstention, multi-core eval)
+medseggov train --config configs/amos_3d_sota_2025_v5_30k.json \
+  --planner distilled --lfqe --abstain --pillar-g --eval-workers 16
 ```
 
-### 2. Zero-Download Synthetic 3D Multi-Organ Run (~20 seconds)
+Available CLI commands: `doctor`, `audit`, `demo`, `postproc (fit|apply)`, `plan`, `run`, `train`, `eval`, `consolidate`.
 
-```bash
-python examples/quickstart_synthetic_3d.py
-```
+---
 
-This runs an end-to-end 3D multi-organ training loop wrapped by `SimpleTorchAdapter` and `MedAgentCallback`, demonstrating organ-adjacency warnings, causal memory retrieval, trust-region clamping, and sealed evaluation without downloading any external datasets or API keys.
+## Composable Python API (`import medseggov as msg`)
 
-### 3. Five-Minute Python API Integration
+Use individual governance tools independently in your own PyTorch codebase:
 
 ```python
-from medseggov import (
-    CausalMemoryGraph,
-    EvaluationProtocol,
-    MedAgentCallback,
-    RuleBasedPlanner,
-    SimpleTorchAdapter,
-    StageAndBudgetPolicy,
-    audit_training_recipe,
-    run_medagent_experiment,
-)
+import medseggov as msg
 
-# Check configuration hygiene before launching GPU training
-audit = audit_training_recipe(
-    backbone="sam2_unet",
+# 1) Pre-flight recipe audit
+report = msg.audit_recipe(
+    "sam2_unet",
     img_size=352,
     labeled_count=65,
     freeze_encoder=True,
     encoder_lr_mult=0.05,
+    base_lr=0.001,
     pretrained=True,
 )
-assert audit.passed
+assert report.passed
 
-# Wrap any custom PyTorch model / optimizer / dataloaders via SimpleTorchAdapter
-# or attach MedAgentCallback to an existing training loop.
+# 2) Zero-API distilled planner backed by bundled causal experience store
+store = msg.load_builtin_experience_store()
+planner = msg.DistilledGraphPlanner(store, require_proven_paradigm=True)
+
+# 3) Zero-retrain Pillar-G v2.1 anatomical postprocessing on 3D masks
+policy = msg.fit_pillar_g(dev_cases, class_ids=[1, 2, 3], class_id_to_name={1: "Spleen", 2: "Kidney", 3: "Liver"})
+clean_pred = msg.apply_pillar_g(raw_pred_3d, policy)
+
+# 4) Wrap any custom PyTorch training loop via SimpleTorchAdapter / MedAgentCallback
+#    or expand an existing checkpoint to new organs via msg.continual.expand_segmentation_head_mib(...)
+```
+
+Run the synthetic 3D quickstart script directly:
+
+```bash
+python examples/quickstart_synthetic_3d.py
 ```
 
 ---
 
 ## Verified Benchmark Highlights
 
-All results below are paired-bootstrap verified (`n_boot = 2,000`, isotropic voxel/pixel distance grids with zero leaked test labels):
+All results below are paired-bootstrap verified (`n_boot = 2,000`, isotropic voxel/pixel grids with zero sealed-test leakage):
 
 | Benchmark Track | Setting & Cohort | Baseline vs MedSegGov | Key Result |
 | :--- | :--- | :--- | :--- |
@@ -133,16 +136,18 @@ All results below are paired-bootstrap verified (`n_boot = 2,000`, isotropic vox
 
 ---
 
-## Repository Layout (Batch 1)
+## Repository Layout
 
 ```text
 MedSegGov/
-├── medseggov/          # Public Python package facade & CLI (`medseggov`)
-├── medagent/           # Core governance engine, causal memory, LFQE, TTA, Pillar-G & adapters
-├── skills/             # Stage skills and dynamic method cards (JSON/Markdown)
+├── medseggov/          # Public PEP 562 lazy API facade, unified CLI, toolbox, continual & bundled assets/
+├── medagent/           # Core governance engine, causal memory, LFQE, TTA, Pillar-G v2.1, CREST-v4.5 & adapters
+├── configs/            # 12 sanitized, portable 2D/3D benchmark configurations & seed memory
+├── skills/             # Stage skills and dynamic method cards (also bundled inside medseggov/assets/)
 ├── examples/           # Zero-download synthetic 3D quickstart
+├── tests/              # Self-contained unit & package integration tests
+├── .github/workflows/  # Multi-version CI + isolated wheel install verification
 ├── pyproject.toml      # PEP 621 package & optional dependency extras
-├── .env.example        # Template for OpenAI-compatible LLM endpoints
 └── LICENSE             # Apache License 2.0
 ```
 
@@ -151,7 +156,7 @@ MedSegGov/
 ## Release Roadmap
 
 - [x] **Batch 1**: Clean core `medseggov` & `medagent` package, skills, quickstart, `pyproject.toml`, and README
-- [ ] **Batch 2**: Unified nnU-Net-style CLI (`medseggov audit / train / postproc / tta / continual`), sanitized benchmark configs, and CI unit test suite
+- [x] **Batch 2**: PEP 562 lazy pip-ready API, bundled wheel assets, unified CLI (`doctor/audit/postproc/demo/train/eval/consolidate`), 12 sanitized configs, tests, and CI
 - [ ] **Batch 3**: Curated reproduction scripts (2D PraNet & cross-center, 3D AMOS/Synapse SSL & Pillar-G) and documentation guides
 - [ ] **Batch 4**: Automated wheel/sdist build, GitHub Release `v1.0.0`, and PyPI publishing workflow
 

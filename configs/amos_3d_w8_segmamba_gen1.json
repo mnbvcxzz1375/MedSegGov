@@ -1,0 +1,248 @@
+{
+  "suite_name": "amos_3d_w8_segmamba_gen1",
+  "schema_version": "w8.plan2_3d.v1",
+  "distance_unit": "voxels",
+  "distance_unit_note": "All 3D spatial metrics (HD95, NSD, spacing) are evaluated strictly in isotropic voxels (spacing=[1.0, 1.0, 1.0]); 0 ASD metrics.",
+  "evaluation_protocol": {
+    "protocol_id": "amos_3d_w8_segmamba_gen1",
+    "dataset_name": "AMOS",
+    "class_names": {
+      "1": "Spleen",
+      "2": "RightKidney",
+      "3": "LeftKidney",
+      "4": "Gallbladder",
+      "5": "Esophagus",
+      "6": "Liver",
+      "7": "Stomach",
+      "8": "Aorta",
+      "9": "Postcava",
+      "10": "Pancreas",
+      "11": "RightAdrenal",
+      "12": "LeftAdrenal",
+      "13": "Duodenum",
+      "14": "Bladder",
+      "15": "Prostate_Uterus"
+    },
+    "statistical_unit": "patient",
+    "aggregation_order": "per_case_per_class_then_macro",
+    "empty_gt_rules": {
+      "both_empty": "ignore_in_macro_with_record",
+      "fp_on_empty_gt": "zero_dice_record_fp",
+      "fn_empty_pred": "zero_dice_max_distance_penalty",
+      "unannotated_ignore": "mask_out_exclude_from_stats",
+      "missing_or_corrupt": "raise_eval_error_never_skip"
+    },
+    "nsd_tolerance_mm": 2.0,
+    "boundary_band_voxels": 2,
+    "metrics": [
+      "dice",
+      "hd95_mm",
+      "nsd_mm",
+      "fp",
+      "fn",
+      "precision",
+      "recall"
+    ],
+    "eval_tiers": [
+      "train_monitor",
+      "control_dev",
+      "sealed_test"
+    ],
+    "ignore_label": null
+  },
+  "stage_and_budget_policy": {
+    "check_interval_steps": 2000,
+    "warmup_steps": 6000,
+    "max_optimizer_steps": 30000,
+    "refinement_reserved_steps": 6000,
+    "k_min_coverage_steps": 2000,
+    "k_min_response_steps": 2000,
+    "renewal_multipliers": [
+      1,
+      2
+    ],
+    "k_max_steps": 4000,
+    "protected_classes": [
+      "Spleen",
+      "RightKidney",
+      "LeftKidney",
+      "Liver",
+      "Stomach",
+      "Aorta"
+    ],
+    "protection_epsilon_dice": {
+      "Spleen": 0.03,
+      "RightKidney": 0.03,
+      "LeftKidney": 0.03,
+      "Liver": 0.03,
+      "Stomach": 0.03,
+      "Aorta": 0.03
+    },
+    "local_patience": 2,
+    "min_delta_dice": 0.002,
+    "best_selection_min_delta": 0.0,
+    "enable_train_monitor_gap": true,
+    "plateau_gated_refinement": true,
+    "plateau_window_checks": 2,
+    "plateau_slope_threshold": 0.005,
+    "global_no_progress_limit": 20,
+    "max_interventions_without_gain": 20,
+    "adaptive_check_schedule": true,
+    "early_check_interval_steps": 4000,
+    "enable_two_tier_eval": false,
+    "fast_probe_max_cases": 6,
+    "teacher_readiness_gate": true,
+    "teacher_min_macro_dice": 0.25,
+    "teacher_max_mean_entropy": 0.65,
+    "convergence_early_stop": false,
+    "target_reference_dice": null,
+    "early_stop_patience_checks": 2,
+    "enable_trust_region": true,
+    "max_knob_families_per_step": 3,
+    "max_unlabeled_consistency_weight": 0.75,
+    "min_pseudo_label_threshold": 0.72,
+    "max_class_loss_weight": 1.6,
+    "max_class_sampling_weight": 2.0,
+    "disable_rollback": false,
+    "disable_causal_memory": false,
+    "disable_debate": false
+  },
+  "enable_organ_graph": true,
+  "enable_causal_memory": true,
+  "experience_store_path": "runs/amos_3d_w8_segmamba_gen1/segmamba_gen1_experience_store.json",
+  "seed_causal_memory": "configs/seed_causal_memory_3d.json",
+  "llm_agent": {
+    "model": "deepseek-v4.1-flash-1017",
+    "base_url": "https://api.openai.com/v1",
+    "api_key_env": "MEDAGENT_API_KEY"
+  },
+  "data_split": {
+    "data_root": "./data/amos",
+    "splits_dir": "./data/amos_splits",
+    "split_tag": "5p",
+    "seed": 2025,
+    "labeled_cases": 10,
+    "unlabeled_cases": 206,
+    "control_dev_cases": 24,
+    "sealed_test_cases": 120,
+    "distance_unit": "voxels",
+    "spacing_mm": [
+      1.0,
+      1.0,
+      1.0
+    ]
+  },
+  "training": {
+    "patch_size": [
+      96,
+      96,
+      64
+    ],
+    "batch_size": 2,
+    "base_lr": 0.0005,
+    "sw_batch_size": 4,
+    "sw_overlap": 0.25,
+    "anatomical_flip_guard": "disable_all",
+    "ssl_engine": "ad_mt",
+    "pretrained": false,
+    "enable_mirror_tta": true,
+    "backbone_overrides": {
+      "segmamba_3d": {
+        "base_lr": 0.0004,
+        "deep_supervision": false,
+        "pretrained": false,
+        "ssl_engine": "ad_mt"
+      }
+    }
+  },
+  "consolidation_sources": [
+    "./runs/reference",
+    "./runs/reference",
+    "./runs/reference",
+    "./runs/reference",
+    "./runs/reference"
+  ],
+  "ablation_dag": {
+    "warmup_steps": 6000,
+    "main_end_step": 24000,
+    "refinement_steps": 6000,
+    "total_steps": 30000,
+    "baseline_arm": "segmamba_3d_s2025_fixed",
+    "trunks": {
+      "segmamba_3d_s2025_warmup": {
+        "arm": "segmamba_3d_s2025_warmup",
+        "backbone": "segmamba_3d",
+        "gpu": 0,
+        "seed": 2025,
+        "parent": null,
+        "start_step": 0,
+        "end_step": 6000,
+        "planner": "none",
+        "ssl_engine": "ad_mt",
+        "pretrained": false
+      }
+    },
+    "arms": [
+      {
+        "name": "segmamba_3d_s2025_fixed",
+        "backbone": "segmamba_3d",
+        "gpu": 0,
+        "seed": 2025,
+        "parent": "segmamba_3d_s2025_warmup",
+        "start_step": 6000,
+        "end_step": 30000,
+        "main_planner": "fixed_ssl",
+        "refinement_planner": "fixed_ssl",
+        "ssl_engine": "ad_mt",
+        "pretrained": false,
+        "enable_causal_memory": false,
+        "budget_overrides": {
+          "disable_causal_memory": true
+        }
+      },
+      {
+        "name": "segmamba_3d_s2025_agent",
+        "backbone": "segmamba_3d",
+        "gpu": 1,
+        "seed": 2025,
+        "parent": "segmamba_3d_s2025_warmup",
+        "start_step": 6000,
+        "end_step": 30000,
+        "main_planner": "agent",
+        "refinement_planner": "agent",
+        "ssl_engine": "ad_mt",
+        "pretrained": false,
+        "enable_causal_memory": true,
+        "budget_overrides": {}
+      },
+      {
+        "name": "segmamba_3d_s2025_gen1_takeover",
+        "backbone": "segmamba_3d",
+        "gpu": 0,
+        "seed": 2025,
+        "parent": "segmamba_3d_s2025_warmup",
+        "start_step": 6000,
+        "end_step": 30000,
+        "main_planner": "distilled",
+        "refinement_planner": "distilled",
+        "ssl_engine": "ad_mt",
+        "pretrained": false,
+        "enable_causal_memory": true,
+        "distilled_overrides": {
+          "require_proven_paradigm": true,
+          "strict_ssl_match": true,
+          "max_consecutive_template_repeats": 1,
+          "fallback_planner": "deepseek-v4.1-flash-1017"
+        },
+        "budget_overrides": {}
+      }
+    ]
+  },
+  "statistics": {
+    "n_boot": 2000,
+    "alpha": 0.05,
+    "tie_tol": 0.0001,
+    "p_value_floor": 0.0005,
+    "seed": 1234
+  }
+}

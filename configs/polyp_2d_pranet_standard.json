@@ -1,0 +1,242 @@
+{
+  "suite_name": "Stage_8B_Standard_2D_PraNet_Polyp_Benchmark",
+  "description": "Standard MICCAI-2020 PraNet split (Kvasir-900 + ClinicDB-550 = 1,450 train -> 5 test centers: Kvasir-100, ClinicDB-62, CVC-ColonDB-380, ETIS-196, CVC-300-60) with 10p SSL (145/1305) & 100p FullSup (1450/0), dev0 LFQE zero-label proxy, and Stage 8A trust-region hardening.",
+  "benchmark": {
+    "name": "polyp_pranet_standard_2d",
+    "kvasir_train_count": 900,
+    "clinicdb_train_count": 550,
+    "ssl_labeled_fraction": 0.1,
+    "dev_fraction": 0.0,
+    "split_seed": 1234,
+    "seeds": [
+      1234
+    ],
+    "test_cohorts": [
+      "kvasir_test",
+      "clinicdb_test",
+      "cvc_colondb",
+      "etis_laribpolypdb",
+      "cvc_300"
+    ],
+    "dev_proxy_cases": 64
+  },
+  "evaluation_protocol": {
+    "protocol_id": "polyp-pranet-standard-2d-pixels-v1",
+    "dataset_name": "Polyp-PraNet-5Center-2D",
+    "class_names": {
+      "1": "polyp"
+    },
+    "statistical_unit": "patient",
+    "aggregation_order": "per_case_per_class_then_macro",
+    "empty_gt_rules": {
+      "both_empty": "ignore_in_macro_with_record",
+      "fp_on_empty_gt": "zero_dice_record_fp",
+      "fn_empty_pred": "zero_dice_max_distance_penalty",
+      "unannotated_ignore": "mask_out_exclude_from_stats",
+      "missing_or_corrupt": "raise_eval_error_never_skip"
+    },
+    "nsd_tolerance_mm": 2.0,
+    "boundary_band_voxels": 2,
+    "metrics": [
+      "dice",
+      "iou",
+      "hd95",
+      "nsd",
+      "fp",
+      "fn",
+      "precision",
+      "recall"
+    ],
+    "eval_tiers": [
+      "train_monitor",
+      "control_dev",
+      "sealed_test"
+    ],
+    "ignore_label": null
+  },
+  "stage_and_budget_policy": {
+    "check_interval_steps": 150,
+    "warmup_steps": 300,
+    "max_optimizer_steps": 2400,
+    "refinement_reserved_steps": 300,
+    "k_min_coverage_steps": 150,
+    "k_min_response_steps": 150,
+    "renewal_multipliers": [
+      1,
+      2
+    ],
+    "k_max_steps": 450,
+    "protected_classes": [
+      "polyp"
+    ],
+    "protection_epsilon_dice": {
+      "polyp": 0.03
+    },
+    "local_patience": 3,
+    "min_delta_dice": 0.004,
+    "best_selection_min_delta": 0.002,
+    "enable_train_monitor_gap": true,
+    "plateau_gated_refinement": true,
+    "plateau_window_checks": 3,
+    "plateau_slope_threshold": 0.002,
+    "global_no_progress_limit": 8,
+    "max_interventions_without_gain": 6,
+    "adaptive_check_schedule": true,
+    "early_check_interval_steps": 100,
+    "enable_two_tier_eval": false,
+    "fast_probe_max_cases": 32,
+    "teacher_readiness_gate": true,
+    "teacher_min_macro_dice": 0.35,
+    "teacher_max_mean_entropy": 0.65,
+    "convergence_early_stop": false,
+    "target_reference_dice": 0.96,
+    "early_stop_patience_checks": 4,
+    "enable_trust_region": true,
+    "max_knob_families_per_step": 2,
+    "max_unlabeled_consistency_weight": 0.7,
+    "min_pseudo_label_threshold": 0.85,
+    "max_class_loss_weight": 2.5,
+    "max_class_sampling_weight": 2.5,
+    "max_boundary_emphasis_weight": 0.25,
+    "max_focus_ratio": 0.25,
+    "saturation_dev_dice_threshold": 0.88,
+    "allow_adaptive_encoder_freeze": false,
+    "overfit_gap_freeze_threshold": 0.15,
+    "enable_counterfactual_branching": false,
+    "counterfactual_branch_steps": 25,
+    "counterfactual_num_candidates": 2,
+    "counterfactual_probe_cases": 16,
+    "use_label_free_dev_proxy": true,
+    "disable_rollback": false,
+    "disable_causal_memory": false,
+    "disable_debate": false,
+    "enable_shifted_dev_audit": true
+  },
+  "training": {
+    "img_size": [
+      352,
+      352
+    ],
+    "in_channels": 3,
+    "batch_size": 16,
+    "lr_scheduler": "cosine",
+    "num_workers": 4,
+    "pin_memory": true,
+    "persistent_workers": true,
+    "prefetch_factor": 2,
+    "deep_supervision": true,
+    "enable_mirror_tta": true,
+    "eval_at_original_size": true,
+    "enable_dev_postprocess": false,
+    "spacing_mm": [
+      1.0,
+      1.0
+    ],
+    "distance_unit": "pixels",
+    "backbone_overrides": {
+      "sam2_unet": {
+        "pretrained": true,
+        "base_lr": 0.001,
+        "encoder_lr_mult": 0.05,
+        "lr_warmup_steps": 60,
+        "weight_decay": 0.01,
+        "freeze_encoder": true,
+        "freeze_encoder_10p": true,
+        "freeze_encoder_100p": false,
+        "ssl_engine": "ad_mt",
+        "ad_mt_min_switch": 8,
+        "ad_mt_max_switch": 20,
+        "deep_supervision": true
+      },
+      "polyp_pvt": {
+        "pretrained": true,
+        "base_lr": 0.0003,
+        "encoder_lr_mult": 0.3,
+        "lr_warmup_steps": 60,
+        "weight_decay": 0.01,
+        "freeze_encoder": false,
+        "ssl_engine": "ad_mt",
+        "ad_mt_min_switch": 8,
+        "ad_mt_max_switch": 20,
+        "deep_supervision": true
+      }
+    }
+  },
+  "llm_agent": {
+    "provider": "bailian_token_plan",
+    "base_url": "https://api.openai.com/v1",
+    "model": "deepseek-v4.1-flash-1017",
+    "api_key_env": "MEDAGENT_API_KEY",
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "timeout_seconds": 90.0,
+    "dynamic_card_routing": true,
+    "enable_single_turn_debate": true
+  },
+  "arms": {
+    "sam2_unet_pranet_10p_fixed": {
+      "backbone": "sam2_unet",
+      "backbone_group": "sam2_unet",
+      "data_regime": "10p_ssl",
+      "mode": "fixed_ssl",
+      "freeze_encoder": true,
+      "description": "SAM2-UNet fixed AD-MT SSL on PraNet 10% labeled (145) + 90% unlabeled (1,305) with dev0 proxy"
+    },
+    "sam2_unet_pranet_10p_agent": {
+      "backbone": "sam2_unet",
+      "backbone_group": "sam2_unet",
+      "data_regime": "10p_ssl",
+      "mode": "agent_ssl",
+      "freeze_encoder": true,
+      "description": "SAM2-UNet MedAgent-V8 on PraNet 10% labeled (145) + 90% unlabeled (1,305) with dev0 LFQE + trust region"
+    },
+    "sam2_unet_pranet_100p_fixed": {
+      "backbone": "sam2_unet",
+      "backbone_group": "sam2_unet",
+      "data_regime": "100p_fullsup",
+      "mode": "fixed_fullsup",
+      "freeze_encoder": false,
+      "description": "SAM2-UNet fixed FullSup on PraNet 100% labeled (1,450) with cosine LR and dev0 proxy"
+    },
+    "sam2_unet_pranet_100p_agent": {
+      "backbone": "sam2_unet",
+      "backbone_group": "sam2_unet",
+      "data_regime": "100p_fullsup",
+      "mode": "agent_fullsup",
+      "freeze_encoder": false,
+      "description": "SAM2-UNet MedAgent-V8 on PraNet 100% labeled (1,450) with dev0 LFQE + trust region + causal memory"
+    },
+    "polyp_pvt_pranet_10p_fixed": {
+      "backbone": "polyp_pvt",
+      "backbone_group": "polyp_pvt",
+      "data_regime": "10p_ssl",
+      "mode": "fixed_ssl",
+      "freeze_encoder": false,
+      "description": "Polyp-PVT fixed AD-MT SSL on PraNet 10% labeled (145) + 90% unlabeled (1,305) with dev0 proxy"
+    },
+    "polyp_pvt_pranet_10p_agent": {
+      "backbone": "polyp_pvt",
+      "backbone_group": "polyp_pvt",
+      "data_regime": "10p_ssl",
+      "mode": "agent_ssl",
+      "freeze_encoder": false,
+      "description": "Polyp-PVT MedAgent-V8 on PraNet 10% labeled (145) + 90% unlabeled (1,305) with dev0 LFQE + trust region"
+    },
+    "polyp_pvt_pranet_100p_fixed": {
+      "backbone": "polyp_pvt",
+      "backbone_group": "polyp_pvt",
+      "data_regime": "100p_fullsup",
+      "mode": "fixed_fullsup",
+      "freeze_encoder": false,
+      "description": "Polyp-PVT fixed FullSup on PraNet 100% labeled (1,450) with cosine LR and dev0 proxy"
+    },
+    "polyp_pvt_pranet_100p_agent": {
+      "backbone": "polyp_pvt",
+      "backbone_group": "polyp_pvt",
+      "data_regime": "100p_fullsup",
+      "mode": "agent_fullsup",
+      "freeze_encoder": false,
+      "description": "Polyp-PVT MedAgent-V8 on PraNet 100% labeled (1,450) with dev0 LFQE + trust region + causal memory"
+    }
+  }
+}

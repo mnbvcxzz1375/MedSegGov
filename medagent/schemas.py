@@ -231,6 +231,16 @@ class StageAndBudgetPolicy(BaseModel):
     continual_old_num_classes: int | None = Field(None, ge=1)
     continual_pseudo_threshold: float = Field(0.75, ge=0.0, le=1.0)
     continual_unbiased_ce: bool = True
+    extra_method_cards_dir: str | None = None
+    max_evolved_cards: int | None = Field(None, ge=0)
+
+    @field_validator("extra_method_cards_dir", mode="before")
+    @classmethod
+    def _coerce_extra_method_cards_dir(cls, value: Any) -> str | None:
+        if value is None:
+            return None
+        s = str(value).strip()
+        return s if s else None
 
     @property
     def k_min_steps(self) -> int:

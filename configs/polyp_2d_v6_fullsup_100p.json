@@ -1,0 +1,180 @@
+{
+  "schema_version": "6.4",
+  "protocol_id": "polyp_2d_v6_fullsup_100p",
+  "benchmark_name": "PolypCrossCenter2D",
+  "primary_dataset": "Kvasir-SEG",
+  "external_cohorts": [
+    "cvc_clinicdb",
+    "cvc_colondb",
+    "etis_laribpolypdb"
+  ],
+  "task_type": "2d_polyp_segmentation_fullsup_100p_cross_center",
+  "supervision_regime": "full_supervised_100p",
+  "num_classes": 2,
+  "foreground_classes": [
+    1
+  ],
+  "class_names": {
+    "1": "Polyp"
+  },
+  "spatial_dims": 2,
+  "in_channels": 3,
+  "normalization": "minmax",
+  "img_size": [
+    352,
+    352
+  ],
+  "spacing_mm": [
+    1.0,
+    1.0
+  ],
+  "distance_unit": "pixels",
+  "distance_unit_note": "2D endoscopic polyp images use isotropic pixel coordinates (spacing_mm=[1.0, 1.0]); all hd95_pixels and nsd_pixels distance metrics are reported strictly in pixels (NSD tolerance = 2.0 pixels).",
+  "surface_tolerance_pixels": 2.0,
+  "dataset_split": {
+    "seed": 1234,
+    "labeled_fraction": 1.0,
+    "dev_fraction": 0.15,
+    "test_fraction": 0.2,
+    "labeled_count": 650,
+    "unlabeled_count": 0,
+    "dev_count": 150,
+    "test_count": 200,
+    "dev_sealed_leakage_allowed": false
+  },
+  "evaluation_protocol": {
+    "protocol_id": "polyp_2d_v6_fullsup_100p",
+    "dataset_name": "Kvasir-SEG",
+    "class_names": {
+      "1": "Polyp"
+    },
+    "statistical_unit": "patient",
+    "aggregation_order": "per_case_per_class_then_macro",
+    "boundary_band_voxels": 2
+  },
+  "stage_and_budget_policy": {
+    "max_optimizer_steps": 1200,
+    "warmup_steps": 240,
+    "check_interval_steps": 240,
+    "refinement_reserved_steps": 240,
+    "k_min_coverage_steps": 240,
+    "k_min_response_steps": 240,
+    "k_max_steps": 720,
+    "enable_train_monitor_gap": true,
+    "plateau_gated_refinement": true,
+    "enable_trust_region": true,
+    "allow_adaptive_encoder_freeze": true
+  },
+  "llm_agent": {
+    "provider": "bailian_token_plan",
+    "base_url": "https://api.openai.com/v1",
+    "model": "deepseek-v4.1-flash-1017",
+    "api_key_env": "MEDAGENT_API_KEY",
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "timeout_seconds": 90.0,
+    "dynamic_card_routing": true,
+    "enable_single_turn_debate": true
+  },
+  "seed_causal_memory": "configs/seed_causal_memory_3d.json",
+  "backbones": [
+    "sam2_unet",
+    "polyp_pvt"
+  ],
+  "ssl_engine": "none",
+  "arm_roles": [
+    "fullsup_100p_fixed",
+    "fullsup_100p_agent_v4",
+    "fullsup_100p_distilled_v4"
+  ],
+  "arms": [
+    "sam2_unet_fullsup_100p_fixed",
+    "sam2_unet_fullsup_100p_agent_v4",
+    "sam2_unet_fullsup_100p_distilled_v4",
+    "polyp_pvt_fullsup_100p_fixed",
+    "polyp_pvt_fullsup_100p_agent_v4",
+    "polyp_pvt_fullsup_100p_distilled_v4"
+  ],
+  "training": {
+    "batch_size": 8,
+    "grad_accum_steps": 1,
+    "amp": true,
+    "loss": "bce_dice",
+    "optimizer": "adamw",
+    "scheduler": "cosine",
+    "grad_clip_norm": 1.0,
+    "img_size": [
+      352,
+      352
+    ],
+    "ssl_engine": "none",
+    "unlabeled_consistency_weight": 0.0,
+    "bcp_prob": 0.0,
+    "deep_supervision": true,
+    "enable_mirror_tta": true,
+    "pretrained": true
+  },
+  "backbone_overrides": {
+    "sam2_unet": {
+      "base_lr": 0.001,
+      "encoder_lr_mult": 0.05,
+      "lr_warmup_steps": 60,
+      "weight_decay": 0.01,
+      "freeze_encoder": true,
+      "deep_supervision": true,
+      "enable_mirror_tta": true,
+      "pretrained": true,
+      "ssl_engine": "none"
+    },
+    "polyp_pvt": {
+      "base_lr": 0.0003,
+      "encoder_lr_mult": 0.2,
+      "lr_warmup_steps": 60,
+      "weight_decay": 0.01,
+      "freeze_encoder": false,
+      "deep_supervision": true,
+      "enable_mirror_tta": true,
+      "pretrained": true,
+      "ssl_engine": "none"
+    }
+  },
+  "tta_eval": {
+    "enabled": true,
+    "mode": "safe_episodic",
+    "steps": 2,
+    "lr": 5e-05,
+    "episodic_reset": true,
+    "anchor_weight": 0.05,
+    "max_fg_ratio_rel_drift": 0.25,
+    "min_score_gain": 0.0,
+    "rollback_margin": 0.0,
+    "min_fg_ratio": 0.001,
+    "max_fg_ratio": 0.65,
+    "adapt_norm_layers": true,
+    "adapt_adapters": false,
+    "consistency_weight": 0.5
+  },
+  "statistics": {
+    "bootstrap_samples": 1000,
+    "seed": 1234,
+    "paired_contrasts": [
+      [
+        "fullsup_100p_agent_v4",
+        "fullsup_100p_fixed"
+      ],
+      [
+        "fullsup_100p_distilled_v4",
+        "fullsup_100p_fixed"
+      ]
+    ],
+    "tta_contrasts": [
+      "safe_episodic_tta_post_vs_pre"
+    ],
+    "data_efficiency_baseline": {
+      "description": "Compare 100% full-supervised (650 labeled, 0 unlabeled) against 10% semi-supervised v6 (65 labeled, 585 unlabeled) on identical 200 Kvasir sealed_test + 1,188 unseen cross-center cohorts.",
+      "reference_labeled_fraction": 0.1,
+      "reference_labeled_count": 65,
+      "reference_unlabeled_count": 585
+    }
+  }
+}

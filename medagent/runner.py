@@ -475,6 +475,56 @@ def _enforce_disable_debate(planner: Any | None) -> None:
                 queue.append(child)
 
 
+def _apply_extra_method_cards_dir(
+    planner: Any | None,
+    extra_method_cards_dir: str | Path | None,
+    max_evolved_cards: int | None = None,
+) -> None:
+    """Propagate optional `extra_method_cards_dir` and `max_evolved_cards` into wrapped LLM client(s)."""
+    if planner is None or (extra_method_cards_dir is None and max_evolved_cards is None):
+        return
+    extra_str = str(extra_method_cards_dir).strip() if extra_method_cards_dir is not None else ""
+    extra_path = Path(extra_str) if extra_str else None
+    if extra_path is None and max_evolved_cards is None:
+        return
+    visited: set[int] = set()
+    queue: list[Any] = [planner]
+    while queue:
+        obj = queue.pop(0)
+        if obj is None or id(obj) in visited:
+            continue
+        visited.add(id(obj))
+        if (
+            extra_path is not None
+            and hasattr(obj, "extra_method_cards_dir")
+            and getattr(obj, "extra_method_cards_dir", None) is None
+        ):
+            try:
+                setattr(obj, "extra_method_cards_dir", extra_path)
+            except AttributeError:
+                pass
+        if (
+            max_evolved_cards is not None
+            and hasattr(obj, "max_evolved_cards")
+            and getattr(obj, "max_evolved_cards", None) is None
+        ):
+            try:
+                setattr(obj, "max_evolved_cards", max(0, int(max_evolved_cards)))
+            except AttributeError:
+                pass
+        for attr in (
+            "llm_client",
+            "client",
+            "live_fallback_planner",
+            "fallback_planner",
+            "planner",
+            "_delegate",
+        ):
+            child = getattr(obj, attr, None)
+            if child is not None and id(child) not in visited:
+                queue.append(child)
+
+
 def _maybe_compute_shifted_dev_audit(
     trainer: Any,
     protocol: EvaluationProtocol,
@@ -1555,6 +1605,15 @@ def _query_and_apply_planner(
     allow_adaptive_freeze = bool(budget.allow_adaptive_encoder_freeze) or _trainer_freeze_encoder(trainer)
     if budget.disable_debate:
         _enforce_disable_debate(planner)
+    if (
+        getattr(budget, "extra_method_cards_dir", None)
+        or getattr(budget, "max_evolved_cards", None) is not None
+    ):
+        _apply_extra_method_cards_dir(
+            planner,
+            getattr(budget, "extra_method_cards_dir", None),
+            max_evolved_cards=getattr(budget, "max_evolved_cards", None),
+        )
     t_api0 = time.perf_counter()
     try:
         proposal: ActionProposal = planner.propose(obs, protocol.protocol_id)
@@ -1820,6 +1879,15 @@ def run_medagent_experiment(
         planner = _resolve_ablation_role_planner(arm, run_dir=run_dir, trainer=trainer)
     if budget.disable_debate and planner is not None:
         _enforce_disable_debate(planner)
+    if (
+        getattr(budget, "extra_method_cards_dir", None)
+        or getattr(budget, "max_evolved_cards", None) is not None
+    ) and planner is not None:
+        _apply_extra_method_cards_dir(
+            planner,
+            getattr(budget, "extra_method_cards_dir", None),
+            max_evolved_cards=getattr(budget, "max_evolved_cards", None),
+        )
     effective_causal_memory = None if budget.disable_causal_memory else causal_memory
 
     ckpt_mgr = RollingCheckpointManager(run_dir / "checkpoints")

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from pathlib import Path
 from typing import Any, Sequence
 
@@ -495,6 +496,14 @@ def _discover_amos_cases_from_root(data_root: Path) -> tuple[list[str], list[str
     return dedup, []
 
 
+def _is_amos_ct_case(case_id: str) -> bool:
+    """Return True for AMOS-22 CT Task 1 cases (numeric ID <= 500 or no numeric suffix)."""
+    match = re.search(r"(\d+)$", str(case_id).strip())
+    if match is None:
+        return True
+    return int(match.group(1)) <= 500
+
+
 def load_amos22_official_200_100_5p_manifest(
     data_root: str | Path,
     *,
@@ -502,6 +511,7 @@ def load_amos22_official_200_100_5p_manifest(
     split_seed: int = 1234,
     verify_files: bool = True,
     allow_nonstandard_counts: bool = False,
+    ct_only: bool = True,
 ) -> dict[str, Any]:
     """
     Build verified 4-way disjoint manifest for AMOS-22 Official 200/100 5% SSL (`dev0_lfqe`):
@@ -564,6 +574,9 @@ def load_amos22_official_200_100_5p_manifest(
             raise FileNotFoundError(f"Expected test.txt or val.txt inside {s_dir}")
     else:
         tr_cases, va_cases = _discover_amos_cases_from_root(d_root)
+        if ct_only:
+            tr_cases = [c for c in tr_cases if _is_amos_ct_case(c)]
+            va_cases = [c for c in va_cases if _is_amos_ct_case(c)]
         if tr_cases and va_cases:
             rng = np.random.RandomState(int(split_seed))
             perm = [tr_cases[int(i)] for i in rng.permutation(len(tr_cases))]

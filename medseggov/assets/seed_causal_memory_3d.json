@@ -1,0 +1,3488 @@
+{
+  "version": "medagent_causal_experience_v41",
+  "promote_min_evidence": 2,
+  "promote_min_utility": 0.0,
+  "lcb_z": 1.0,
+  "merge_sim_threshold": 0.85,
+  "baseline_ema_decay": 0.7,
+  "rollback_penalty": 0.01,
+  "template_count": 49,
+  "templates": [
+    {
+      "template_id": "tpl_cnn_ddbdf070_001",
+      "state_vector": [
+        0.222222,
+        0.0,
+        0.464844,
+        0.367859,
+        0.343166,
+        0.464844,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.25,
+          "augmentation_profile": "strong_spatial",
+          "boundary_emphasis_weight": 0.35,
+          "unlabeled_consistency_weight": 0.6,
+          "bcp_prob": 0.6
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.5,
+            "stagnant_classes": 1.35,
+            "borderline_classes": 1.2
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.5,
+            "stagnant_classes": 1.35,
+            "borderline_classes": 1.2
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.65,
+            "stagnant_classes": 0.685,
+            "borderline_classes": 0.72,
+            "strong_classes": 0.8
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.05204296102680006,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_agent_tinydev4"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_agent_tinydev4:1"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_b3655b55_002",
+      "state_vector": [
+        0.333333,
+        0.0,
+        0.516887,
+        0.380473,
+        0.345275,
+        0.925815,
+        0.077399,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.8
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.8,
+            "stagnant_classes": 1.8,
+            "borderline_classes": 1.4
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.64,
+            "stagnant_classes": 0.64,
+            "borderline_classes": 0.68
+          }
+        },
+        "modified_families": [
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.022045117682001902,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_agent_tinydev4"
+      ],
+      "modified_families": [
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_agent_tinydev4:2"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_7991bfbb_003",
+      "state_vector": [
+        0.444444,
+        0.0,
+        0.546885,
+        0.365386,
+        0.360132,
+        0.951711,
+        0.052232,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 1.0
+        },
+        "slot_knobs": {
+          "class_loss_weights": {
+            "weakest_classes": 1.8,
+            "stagnant_classes": 1.8,
+            "borderline_classes": 1.4
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.62,
+            "stagnant_classes": 0.62,
+            "borderline_classes": 0.66,
+            "strong_classes": 0.85
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.021675732978646833,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_agent_tinydev4"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_agent_tinydev4:3"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_a1026e80_004",
+      "state_vector": [
+        0.722222,
+        0.0,
+        0.653365,
+        0.288344,
+        0.285892,
+        0.984932,
+        0.025343,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "boundary_emphasis_weight": 0.2
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.4,
+            "stagnant_classes": 1.4,
+            "borderline_classes": 1.15
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.25,
+            "stagnant_classes": 1.25,
+            "borderline_classes": 1.1
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "sampling"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 2,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.0188148369829935,
+      "m2_utility": 7.603998513309927e-06,
+      "source_run_ids": [
+        "D_v21_agent_tinydev4",
+        "D_v21_plateau_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "sampling"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_agent_tinydev4:4",
+        "D_v21_plateau_two_stage:7"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_04379a6d_005",
+      "state_vector": [
+        0.666667,
+        0.0,
+        0.592701,
+        0.328062,
+        0.345971,
+        0.991234,
+        0.025211,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "boundary_emphasis_weight": 0.35
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "borderline_classes": 1.2
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.3,
+            "stagnant_classes": 1.3,
+            "borderline_classes": 1.15
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "sampling"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.02162854570172678,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_agent_tinydev4"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "sampling"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_agent_tinydev4:5"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_a8af22b2_006",
+      "state_vector": [
+        0.777778,
+        0.0,
+        0.604939,
+        0.297152,
+        0.339892,
+        0.997646,
+        0.014478,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "boundary_emphasis_weight": 0.3
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.6,
+            "borderline_classes": 1.3
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.5,
+            "borderline_classes": 1.25
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.6,
+            "borderline_classes": 0.64
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.017398297859411764,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_agent_tinydev4"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_agent_tinydev4:6"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_740b94b5_007",
+      "state_vector": [
+        0.888889,
+        0.0,
+        0.61492,
+        0.269794,
+        0.33464,
+        0.997768,
+        0.023955,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "boundary_emphasis_weight": 0.35,
+          "unlabeled_consistency_weight": 1.1
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.8
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.6
+          },
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.65
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.010284044072925692,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_agent_tinydev4"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_agent_tinydev4:7"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_d41a8d94_008",
+      "state_vector": [
+        0.222222,
+        0.0,
+        0.548725,
+        0.326321,
+        0.0,
+        0.548725,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.35,
+          "boundary_emphasis_weight": 0.35,
+          "unlabeled_consistency_weight": 0.45,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.8,
+            "stagnant_classes": 1.6,
+            "borderline_classes": 1.4
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.5,
+            "stagnant_classes": 1.35,
+            "borderline_classes": 1.2
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.7,
+            "stagnant_classes": 0.725,
+            "borderline_classes": 0.75
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.0874151539838105,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_plateau_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_plateau_two_stage:1"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_c548a920_009",
+      "state_vector": [
+        0.333333,
+        0.0,
+        0.636141,
+        0.308402,
+        0.226017,
+        0.994964,
+        0.07275,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.25,
+          "augmentation_profile": "strong_spatial",
+          "boundary_emphasis_weight": 0.3,
+          "unlabeled_consistency_weight": 0.65,
+          "bcp_prob": 0.6
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.6,
+            "stagnant_classes": 1.6,
+            "borderline_classes": 1.25
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.66,
+            "stagnant_classes": 0.66,
+            "borderline_classes": 0.72
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.03754194008713474,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_plateau_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_plateau_two_stage:2"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_35ca0b50_010",
+      "state_vector": [
+        0.444444,
+        0.0,
+        0.686014,
+        0.267365,
+        0.221434,
+        0.995804,
+        0.042531,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "boundary_emphasis_weight": 0.35,
+          "unlabeled_consistency_weight": 0.85
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.3,
+            "stagnant_classes": 1.3,
+            "borderline_classes": 1.15
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.2,
+            "stagnant_classes": 1.2,
+            "borderline_classes": 1.1
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.05317431347539123,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_plateau_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_plateau_two_stage:3"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_9f3e1022_011",
+      "state_vector": [
+        0.555556,
+        0.0,
+        0.708992,
+        0.245178,
+        0.218591,
+        0.996742,
+        0.031507,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 1.0
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.4,
+            "stagnant_classes": 1.4,
+            "borderline_classes": 1.2
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.3,
+            "stagnant_classes": 1.3,
+            "borderline_classes": 1.15
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.64,
+            "stagnant_classes": 0.64,
+            "borderline_classes": 0.7,
+            "strong_classes": 0.88
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.05125031572976439,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_plateau_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_plateau_two_stage:4"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_01481260_012",
+      "state_vector": [
+        0.666667,
+        0.0,
+        0.717942,
+        0.227279,
+        0.219535,
+        0.997225,
+        0.023358,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {},
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.6,
+            "borderline_classes": 1.3
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.5,
+            "borderline_classes": 1.25
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "sampling"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.03624007423423692,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_plateau_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "sampling"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_plateau_two_stage:5"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_11c016c9_013",
+      "state_vector": [
+        0.777778,
+        0.0,
+        0.726527,
+        0.220587,
+        0.218966,
+        0.99747,
+        0.012985,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {},
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.4,
+            "borderline_classes": 1.2
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.3,
+            "borderline_classes": 1.15
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.62,
+            "borderline_classes": 0.68
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.02438967089740006,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_v21_plateau_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_v21_plateau_two_stage:6"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_e694c3f5_014",
+      "state_vector": [
+        0.777778,
+        0.0,
+        0.617833,
+        0.259437,
+        0.137529,
+        0.982572,
+        0.03764,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "targeted_refinement",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.5,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {},
+        "modified_families": [
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 2,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.023898005264779497,
+      "m2_utility": 4.790994708644667e-06,
+      "source_run_ids": [
+        "M_fixed_ssl_tinydev4",
+        "M_fixed_ssl_bcp"
+      ],
+      "modified_families": [
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "M_fixed_ssl_tinydev4:6",
+        "M_fixed_ssl_bcp:6"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_c9b232ca_015",
+      "state_vector": [
+        0.888889,
+        0.0,
+        0.560426,
+        0.361631,
+        0.0,
+        0.965418,
+        0.044021,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "targeted_refinement",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.0,
+          "case_hardness_gamma": 0.0,
+          "min_patient_sampling_floor": 0.2,
+          "augmentation_profile": "default",
+          "boundary_emphasis_weight": 0.0,
+          "retain_kl_weight": 0.0,
+          "trainable_scope": "all",
+          "lr_scale": 1.0,
+          "unlabeled_consistency_weight": 0.5,
+          "bcp_prob": 0.5,
+          "uncertainty_weight": 1.0,
+          "ema_decay": 0.995,
+          "diffusion_timestep_mode": "uniform",
+          "prompt_bbox_jitter": 2,
+          "prompt_trust_weight": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.0,
+            "strong_classes": 1.0
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.0,
+            "strong_classes": 1.0
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.85,
+            "strong_classes": 0.85
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "lr_and_scope",
+          "paradigm_knobs",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 1,
+      "consecutive_rollbacks": 1,
+      "mean_detrended_utility": -0.022784886584484763,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "M_fixed_ssl_tinydev4"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "lr_and_scope",
+        "paradigm_knobs",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "Protected class floor violated: RV=0.3263<0.3265",
+      "seen_run_episodes": [
+        "M_fixed_ssl_tinydev4:7"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_14935e17_016",
+      "state_vector": [
+        0.222222,
+        0.0,
+        0.548725,
+        0.326321,
+        0.0,
+        0.548725,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.45,
+          "case_hardness_gamma": 0.5,
+          "boundary_emphasis_weight": 0.35,
+          "unlabeled_consistency_weight": 0.4889,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.2582,
+            "stagnant_classes": 2.05105,
+            "borderline_classes": 1.8439,
+            "strong_classes": 1.6055
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.6291,
+            "stagnant_classes": 1.52555,
+            "borderline_classes": 1.422,
+            "strong_classes": 1.3028
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.7239,
+            "stagnant_classes": 0.75285,
+            "borderline_classes": 0.7818,
+            "strong_classes": 0.8152
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.0878292608043334,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "R_v21_calibrated_rule"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_v21_calibrated_rule:1"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_9289f7b6_017",
+      "state_vector": [
+        0.333333,
+        0.0,
+        0.636555,
+        0.299352,
+        0.22437,
+        0.995067,
+        0.083925,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.25,
+          "case_hardness_gamma": 0.0,
+          "augmentation_profile": "strong_spatial",
+          "unlabeled_consistency_weight": 0.7333,
+          "bcp_prob": 0.6
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.8,
+            "stagnant_classes": 1.8,
+            "borderline_classes": 1.4442,
+            "strong_classes": 1.3981
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.4,
+            "stagnant_classes": 1.4,
+            "borderline_classes": 1.2221,
+            "strong_classes": 1.1991
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.7533,
+            "stagnant_classes": 0.7533,
+            "borderline_classes": 0.8043,
+            "strong_classes": 0.8671
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.04641176411397263,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "R_v21_calibrated_rule"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_v21_calibrated_rule:2"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_0fb82a2c_018",
+      "state_vector": [
+        0.5,
+        0.0,
+        0.691836,
+        0.235048,
+        0.226028,
+        0.996139,
+        0.035216,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.7778
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "borderline_classes": 1.3914,
+            "strong_classes": 1.3095
+          },
+          "class_loss_weights": {
+            "borderline_classes": 1.1957,
+            "strong_classes": 1.1548
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.7714,
+            "stagnant_classes": 0.7714,
+            "borderline_classes": 0.8157,
+            "strong_classes": 0.8724
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 2,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.04827751848072434,
+      "m2_utility": 8.824685682127284e-06,
+      "source_run_ids": [
+        "R_v21_calibrated_rule"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_v21_calibrated_rule:3",
+        "R_v21_calibrated_rule:4"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_422e03c6_019",
+      "state_vector": [
+        0.777778,
+        0.0,
+        0.721139,
+        0.197148,
+        0.223306,
+        0.997513,
+        0.012334,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.8667
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "borderline_classes": 1.3538
+          },
+          "class_loss_weights": {
+            "borderline_classes": 1.1769
+          },
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.8238,
+            "strong_classes": 0.8762
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 2,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.030739932842363055,
+      "m2_utility": 0.00018655955089119956,
+      "source_run_ids": [
+        "R_v21_calibrated_rule"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_v21_calibrated_rule:5",
+        "R_v21_calibrated_rule:7"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_55393da7_020",
+      "state_vector": [
+        0.777778,
+        0.0,
+        0.719917,
+        0.196109,
+        0.226752,
+        0.99763,
+        0.001714,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.9111
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "stagnant_classes": 1.3475,
+            "borderline_classes": 1.3475
+          },
+          "class_loss_weights": {
+            "stagnant_classes": 1.1737,
+            "borderline_classes": 1.1737
+          },
+          "pseudo_label_class_thresholds": {
+            "stagnant_classes": 0.8552,
+            "borderline_classes": 0.8552,
+            "strong_classes": 0.8772
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.025834290947421512,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "R_v21_calibrated_rule"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_v21_calibrated_rule:6"
+      ]
+    },
+    {
+      "template_id": "tpl_diffusion_5d32bca5_021",
+      "state_vector": [
+        0.2,
+        0.0,
+        0.018169,
+        0.045505,
+        0.0,
+        0.018169,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0
+      ],
+      "paradigm": "diffusion",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.3,
+          "boundary_emphasis_weight": 0.25,
+          "unlabeled_consistency_weight": 0.3,
+          "bcp_prob": 0.5,
+          "diffusion_timestep_mode": "high_noise_topology"
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.0,
+            "stagnant_classes": 1.8125,
+            "borderline_classes": 1.625
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.76,
+            "stagnant_classes": 1.644444,
+            "borderline_classes": 1.5
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.7,
+            "stagnant_classes": 0.712857,
+            "borderline_classes": 0.73,
+            "strong_classes": 0.88
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "paradigm_knobs",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 1,
+      "consecutive_rollbacks": 1,
+      "mean_detrended_utility": -0.012119295086223723,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "diffunet_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "paradigm_knobs",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "Protected class floor violated: Liver=0.1496<0.1540",
+      "seen_run_episodes": [
+        "diffunet_agent_v21:1"
+      ]
+    },
+    {
+      "template_id": "tpl_diffusion_b920bf60_022",
+      "state_vector": [
+        0.6,
+        0.166667,
+        0.017784,
+        0.044767,
+        0.002143,
+        0.26482,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "paradigm": "diffusion",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.35,
+          "boundary_emphasis_weight": 0.2,
+          "unlabeled_consistency_weight": 0.5,
+          "bcp_prob": 0.5,
+          "diffusion_timestep_mode": "high_noise_topology"
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.92,
+            "stagnant_classes": 1.73,
+            "borderline_classes": 1.54,
+            "strong_classes": 1.3
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.92,
+            "stagnant_classes": 1.73,
+            "borderline_classes": 1.54,
+            "strong_classes": 1.3
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.656,
+            "stagnant_classes": 0.68,
+            "borderline_classes": 0.704,
+            "strong_classes": 0.75
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "paradigm_knobs",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 1,
+      "consecutive_rollbacks": 1,
+      "mean_detrended_utility": -0.01413258534591085,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "diffunet_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "paradigm_knobs",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "Protected class floor violated: Liver=0.1490<0.1540",
+      "seen_run_episodes": [
+        "diffunet_agent_v21:3"
+      ]
+    },
+    {
+      "template_id": "tpl_prompt_sam_dae71439_023",
+      "state_vector": [
+        0.2,
+        0.0,
+        0.023007,
+        0.06902,
+        0.0,
+        0.023007,
+        0.0,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "prompt_sam",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.6,
+          "case_hardness_gamma": 0.5,
+          "min_patient_sampling_floor": 0.3,
+          "boundary_emphasis_weight": 0.15,
+          "unlabeled_consistency_weight": 0.35,
+          "bcp_prob": 0.5,
+          "prompt_bbox_jitter": 5,
+          "prompt_trust_weight": 0.65
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.4,
+            "stagnant_classes": 2.3,
+            "borderline_classes": 2.2,
+            "strong_classes": 2.0
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.96,
+            "stagnant_classes": 1.92,
+            "borderline_classes": 1.88,
+            "strong_classes": 1.8
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.66,
+            "stagnant_classes": 0.6625,
+            "borderline_classes": 0.666667,
+            "strong_classes": 0.7
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "paradigm_knobs",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.03995426309471736,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "promptseg_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "paradigm_knobs",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "promptseg_agent_v21:1"
+      ]
+    },
+    {
+      "template_id": "tpl_prompt_sam_bb8c724f_024",
+      "state_vector": [
+        0.4,
+        0.0,
+        0.062961,
+        0.176997,
+        0.015817,
+        0.293811,
+        0.84526,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "prompt_sam",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.4,
+          "case_hardness_gamma": 0.4,
+          "min_patient_sampling_floor": 0.2,
+          "boundary_emphasis_weight": 0.25,
+          "unlabeled_consistency_weight": 0.5,
+          "prompt_bbox_jitter": 4,
+          "prompt_trust_weight": 0.55
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "stagnant_classes": 2.2,
+            "borderline_classes": 2.066667,
+            "strong_classes": 1.55
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.68,
+            "stagnant_classes": 1.675,
+            "borderline_classes": 1.58,
+            "strong_classes": 1.25
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.85,
+            "strong_classes": 0.816667
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "paradigm_knobs",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.0008334308861660533,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "promptseg_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "paradigm_knobs",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "promptseg_agent_v21:2"
+      ]
+    },
+    {
+      "template_id": "tpl_prompt_sam_5bfe7276_025",
+      "state_vector": [
+        0.6,
+        0.0,
+        0.102082,
+        0.245404,
+        0.021498,
+        0.389687,
+        0.720227,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "prompt_sam",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.45,
+          "case_hardness_gamma": 0.3,
+          "unlabeled_consistency_weight": 0.7,
+          "bcp_prob": 0.6,
+          "uncertainty_weight": 1.5,
+          "prompt_bbox_jitter": 3,
+          "prompt_trust_weight": 0.45
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.0,
+            "stagnant_classes": 1.95,
+            "borderline_classes": 1.74,
+            "strong_classes": 1.3
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.6,
+            "stagnant_classes": 1.575,
+            "borderline_classes": 1.4,
+            "strong_classes": 1.233333
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.62,
+            "stagnant_classes": 0.63,
+            "borderline_classes": 0.682,
+            "strong_classes": 0.706667
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "paradigm_knobs",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.012690274912382164,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "promptseg_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "paradigm_knobs",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "promptseg_agent_v21:3"
+      ]
+    },
+    {
+      "template_id": "tpl_prompt_sam_9f984c98_026",
+      "state_vector": [
+        0.8,
+        0.0,
+        0.154476,
+        0.318365,
+        0.032753,
+        0.478715,
+        0.650112,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "prompt_sam",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.4,
+          "case_hardness_gamma": 0.4,
+          "augmentation_profile": "light_spatial",
+          "boundary_emphasis_weight": 0.4,
+          "unlabeled_consistency_weight": 0.9,
+          "prompt_bbox_jitter": 2,
+          "prompt_trust_weight": 0.35
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.5,
+            "stagnant_classes": 2.425,
+            "borderline_classes": 1.975,
+            "strong_classes": 1.333333
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.92,
+            "stagnant_classes": 1.94,
+            "borderline_classes": 1.68,
+            "strong_classes": 1.3
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.6,
+            "stagnant_classes": 0.608,
+            "borderline_classes": 0.632,
+            "strong_classes": 0.695
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "paradigm_knobs",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.002717268757406341,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "promptseg_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "paradigm_knobs",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "promptseg_agent_v21:4"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_fca81d5a_027",
+      "state_vector": [
+        0.2,
+        0.0,
+        0.027707,
+        0.083122,
+        0.0,
+        0.027707,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.5,
+          "case_hardness_gamma": 0.3,
+          "unlabeled_consistency_weight": 0.35,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 3.8,
+            "stagnant_classes": 3.6,
+            "borderline_classes": 3.4,
+            "strong_classes": 3.0
+          },
+          "class_loss_weights": {
+            "weakest_classes": 2.4,
+            "stagnant_classes": 2.3,
+            "borderline_classes": 2.2,
+            "strong_classes": 2.0
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.66,
+            "stagnant_classes": 0.67,
+            "borderline_classes": 0.68,
+            "strong_classes": 0.7
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.0511635545106416,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "segresnet_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "segresnet_agent_v21:1"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_b62fec82_028",
+      "state_vector": [
+        0.4,
+        0.0,
+        0.078871,
+        0.202694,
+        0.009492,
+        0.319539,
+        0.752219,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "case_hardness_gamma": 0.2,
+          "boundary_emphasis_weight": 0.3,
+          "unlabeled_consistency_weight": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.0,
+            "stagnant_classes": 2.0,
+            "borderline_classes": 1.82,
+            "strong_classes": 1.575
+          },
+          "class_loss_weights": {
+            "weakest_classes": 2.0,
+            "stagnant_classes": 2.0,
+            "borderline_classes": 1.66,
+            "strong_classes": 1.45
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.6,
+            "stagnant_classes": 0.6,
+            "borderline_classes": 0.616667,
+            "strong_classes": 0.65
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.016328305019300215,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "segresnet_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "segresnet_agent_v21:2"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_7fd7e377_029",
+      "state_vector": [
+        0.6,
+        0.0,
+        0.146363,
+        0.317356,
+        0.036171,
+        0.443931,
+        0.67287,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.3,
+          "case_hardness_gamma": 0.0,
+          "min_patient_sampling_floor": 0.25,
+          "augmentation_profile": "strong_contrast",
+          "unlabeled_consistency_weight": 0.65,
+          "bcp_prob": 0.6,
+          "uncertainty_weight": 1.1
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.5,
+            "stagnant_classes": 2.5,
+            "borderline_classes": 1.64,
+            "strong_classes": 1.2
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.76,
+            "stagnant_classes": 1.8,
+            "borderline_classes": 1.35,
+            "strong_classes": 1.225
+          },
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.67,
+            "strong_classes": 0.65
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.015894101806150335,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "segresnet_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "segresnet_agent_v21:3"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_9e612748_030",
+      "state_vector": [
+        0.8,
+        0.0,
+        0.218319,
+        0.376624,
+        0.067077,
+        0.559203,
+        0.632198,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.5,
+          "min_patient_sampling_floor": 0.2,
+          "augmentation_profile": "strong_spatial",
+          "unlabeled_consistency_weight": 0.85
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.2,
+            "borderline_classes": 1.65,
+            "strong_classes": 1.125
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.95,
+            "stagnant_classes": 2.0,
+            "borderline_classes": 1.4,
+            "strong_classes": 1.075
+          },
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.685,
+            "strong_classes": 0.7575
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.015390694479246118,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "segresnet_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "segresnet_agent_v21:4"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_14935e17_031",
+      "state_vector": [
+        0.2,
+        0.0,
+        0.027707,
+        0.083122,
+        0.0,
+        0.027707,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.45,
+          "case_hardness_gamma": 0.5,
+          "boundary_emphasis_weight": 0.15,
+          "unlabeled_consistency_weight": 0.48,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 3.0,
+            "stagnant_classes": 3.0,
+            "borderline_classes": 3.0,
+            "strong_classes": 2.83376
+          },
+          "class_loss_weights": {
+            "weakest_classes": 2.0,
+            "stagnant_classes": 2.0,
+            "borderline_classes": 2.0,
+            "strong_classes": 1.91688
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.62,
+            "stagnant_classes": 0.62,
+            "borderline_classes": 0.62,
+            "strong_classes": 0.64326
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.038562292876238954,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "segresnet_rule_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "segresnet_rule_v21:1"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_f1cbf6e9_032",
+      "state_vector": [
+        0.4,
+        0.0,
+        0.06627,
+        0.1833,
+        0.014806,
+        0.316026,
+        0.812946,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.56
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "stagnant_classes": 2.9978,
+            "borderline_classes": 2.7972,
+            "strong_classes": 2.17744
+          },
+          "class_loss_weights": {
+            "stagnant_classes": 1.9989,
+            "borderline_classes": 1.8986,
+            "strong_classes": 1.5887
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.6,
+            "stagnant_classes": 0.6,
+            "borderline_classes": 0.6,
+            "strong_classes": 0.63424
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.03205759269608571,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "segresnet_rule_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "segresnet_rule_v21:2"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_620ac864_033",
+      "state_vector": [
+        0.6,
+        0.0,
+        0.136889,
+        0.31487,
+        0.034344,
+        0.440353,
+        0.680098,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.64
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.9899,
+            "borderline_classes": 2.34168,
+            "strong_classes": 2.15014
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.995,
+            "borderline_classes": 1.67084,
+            "strong_classes": 1.5751
+          },
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.634733,
+            "strong_classes": 0.6742
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.012776006361805071,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "segresnet_rule_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "segresnet_rule_v21:3"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_9c592be3_034",
+      "state_vector": [
+        0.8,
+        0.0,
+        0.197845,
+        0.348076,
+        0.066911,
+        0.531803,
+        0.622666,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.72
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.932425,
+            "stagnant_classes": 2.99885,
+            "borderline_classes": 2.19848,
+            "strong_classes": 2.0113
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.966225,
+            "stagnant_classes": 1.99945,
+            "borderline_classes": 1.59928,
+            "strong_classes": 1.50564
+          },
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.64305,
+            "strong_classes": 0.700325
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.006597852219813294,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "segresnet_rule_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "segresnet_rule_v21:4"
+      ]
+    },
+    {
+      "template_id": "tpl_vit_ssm_fbc690d4_035",
+      "state_vector": [
+        0.2,
+        0.0,
+        0.08452,
+        0.210981,
+        0.0,
+        0.08452,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "vit_ssm",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.35,
+          "case_hardness_gamma": 0.4,
+          "boundary_emphasis_weight": 0.3,
+          "unlabeled_consistency_weight": 0.5,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.9,
+            "stagnant_classes": 2.32,
+            "borderline_classes": 1.74,
+            "strong_classes": 1.35
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.96,
+            "stagnant_classes": 1.71,
+            "borderline_classes": 1.46,
+            "strong_classes": 1.25
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.65,
+            "stagnant_classes": 0.681,
+            "borderline_classes": 0.712,
+            "strong_classes": 0.792
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 1,
+      "consecutive_rollbacks": 1,
+      "mean_detrended_utility": 0.04743695956646154,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "swinunetr_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "Protected class floor violated: Spleen=0.1835<0.1871",
+      "seen_run_episodes": [
+        "swinunetr_agent_v21:1"
+      ]
+    },
+    {
+      "template_id": "tpl_vit_ssm_20417725_036",
+      "state_vector": [
+        0.6,
+        0.166667,
+        0.149546,
+        0.316589,
+        0.050692,
+        0.374622,
+        0.0,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "vit_ssm",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.45,
+          "augmentation_profile": "light_spatial",
+          "boundary_emphasis_weight": 0.45,
+          "unlabeled_consistency_weight": 0.6,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.8,
+            "stagnant_classes": 2.5,
+            "borderline_classes": 1.875
+          },
+          "class_loss_weights": {
+            "weakest_classes": 2.0,
+            "stagnant_classes": 1.916667,
+            "borderline_classes": 1.633333
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.65,
+            "stagnant_classes": 0.68375,
+            "borderline_classes": 0.724,
+            "strong_classes": 0.83
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 15
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 1,
+      "consecutive_rollbacks": 1,
+      "mean_detrended_utility": -0.040924529343290945,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "swinunetr_agent_v21"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "Protected class floor violated: Spleen=0.1809<0.1871",
+      "seen_run_episodes": [
+        "swinunetr_agent_v21:3"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_369c4c1c_037",
+      "state_vector": [
+        0.222222,
+        0.0,
+        0.516889,
+        0.238362,
+        0.358156,
+        0.516889,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.25,
+          "min_patient_sampling_floor": 0.25,
+          "augmentation_profile": "strong_contrast",
+          "boundary_emphasis_weight": 0.3,
+          "unlabeled_consistency_weight": 0.5,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.0,
+            "stagnant_classes": 1.65,
+            "borderline_classes": 1.3
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.3,
+            "stagnant_classes": 1.175,
+            "borderline_classes": 1.05
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.7,
+            "stagnant_classes": 0.725,
+            "borderline_classes": 0.75
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "PROVEN",
+      "evidence_count": 4,
+      "win_count": 4,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.05587111593088434,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "B_ssl_agent_in_training",
+        "D_ssl_agent_two_stage",
+        "D_ssl_no_history",
+        "trunk_ssl_agent_main"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "B_ssl_agent_in_training:1",
+        "D_ssl_agent_two_stage:1",
+        "D_ssl_no_history:1",
+        "trunk_ssl_agent_main:1"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_6fdfbac0_038",
+      "state_vector": [
+        0.333333,
+        0.0,
+        0.57276,
+        0.192921,
+        0.329911,
+        0.973006,
+        0.07835,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.1,
+          "augmentation_profile": "strong_spatial",
+          "unlabeled_consistency_weight": 0.7,
+          "bcp_prob": 0.6,
+          "uncertainty_weight": 1.2
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.15,
+            "stagnant_classes": 1.15,
+            "borderline_classes": 1.05
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.15,
+            "stagnant_classes": 1.15
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 4,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.012054440121943233,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "B_ssl_agent_in_training",
+        "D_ssl_agent_two_stage",
+        "D_ssl_no_history",
+        "trunk_ssl_agent_main"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "B_ssl_agent_in_training:2",
+        "D_ssl_agent_two_stage:2",
+        "D_ssl_no_history:2",
+        "trunk_ssl_agent_main:2"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_84e1e6f6_039",
+      "state_vector": [
+        0.555556,
+        0.0,
+        0.657824,
+        0.159873,
+        0.279979,
+        0.996547,
+        0.033737,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.3,
+          "min_patient_sampling_floor": 0.3,
+          "unlabeled_consistency_weight": 0.9
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.3,
+            "stagnant_classes": 1.3,
+            "borderline_classes": 1.15
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.3,
+            "stagnant_classes": 1.3,
+            "borderline_classes": 1.15
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.78,
+            "stagnant_classes": 0.78,
+            "borderline_classes": 0.82,
+            "strong_classes": 0.88
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 4,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.018748127929447612,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "B_ssl_agent_in_training",
+        "D_ssl_agent_two_stage",
+        "D_ssl_no_history",
+        "trunk_ssl_agent_main"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "B_ssl_agent_in_training:4",
+        "D_ssl_agent_two_stage:4",
+        "D_ssl_no_history:4",
+        "trunk_ssl_agent_main:4"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_4034ca2c_040",
+      "state_vector": [
+        0.666667,
+        0.0,
+        0.688028,
+        0.145913,
+        0.256413,
+        0.996995,
+        0.029944,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.0,
+          "min_patient_sampling_floor": 0.25,
+          "lr_scale": 0.85,
+          "unlabeled_consistency_weight": 1.0,
+          "bcp_prob": 0.65
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.0
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.1,
+            "stagnant_classes": 1.1,
+            "borderline_classes": 1.05
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.8,
+            "stagnant_classes": 0.8,
+            "borderline_classes": 0.83
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "lr_and_scope",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 4,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.028087269994264086,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "B_ssl_agent_in_training",
+        "D_ssl_agent_two_stage",
+        "D_ssl_no_history",
+        "trunk_ssl_agent_main"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "lr_and_scope",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "B_ssl_agent_in_training:5",
+        "D_ssl_agent_two_stage:5",
+        "D_ssl_no_history:5",
+        "trunk_ssl_agent_main:5"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_904b96c9_041",
+      "state_vector": [
+        0.777778,
+        0.0,
+        0.703269,
+        0.137817,
+        0.245491,
+        0.997229,
+        0.017017,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "targeted_refinement",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.25,
+          "min_patient_sampling_floor": 0.3,
+          "augmentation_profile": "default",
+          "boundary_emphasis_weight": 0.45,
+          "retain_kl_weight": 0.15,
+          "trainable_scope": "last_encoder_and_decoder",
+          "lr_scale": 0.65,
+          "unlabeled_consistency_weight": 0.9,
+          "bcp_prob": 0.6
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.3,
+            "stagnant_classes": 1.3,
+            "borderline_classes": 1.1
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.35,
+            "stagnant_classes": 1.35,
+            "borderline_classes": 1.15
+          },
+          "pseudo_label_class_thresholds": {
+            "strong_classes": 0.9
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "lr_and_scope",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.0330743123826648,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_ssl_agent_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "lr_and_scope",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_ssl_agent_two_stage:6"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_eae5e77a_042",
+      "state_vector": [
+        0.888889,
+        0.166667,
+        0.705096,
+        0.138543,
+        0.246824,
+        0.99747,
+        0.019649,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "targeted_refinement",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.0,
+          "min_patient_sampling_floor": 0.2,
+          "boundary_emphasis_weight": 0.25,
+          "lr_scale": 0.6,
+          "unlabeled_consistency_weight": 1.0
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.0
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.4,
+            "stagnant_classes": 1.4
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "lr_and_scope",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.02288144381675576,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_ssl_agent_two_stage"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "lr_and_scope",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_ssl_agent_two_stage:7"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_b94078a1_043",
+      "state_vector": [
+        0.777778,
+        0.0,
+        0.703269,
+        0.137817,
+        0.245491,
+        0.997229,
+        0.017017,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "targeted_refinement",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.2,
+          "min_patient_sampling_floor": 0.3,
+          "augmentation_profile": "strong_contrast",
+          "boundary_emphasis_weight": 0.35,
+          "retain_kl_weight": 0.15,
+          "trainable_scope": "last_encoder_and_decoder",
+          "lr_scale": 0.6,
+          "unlabeled_consistency_weight": 0.8,
+          "bcp_prob": 0.6,
+          "uncertainty_weight": 1.0
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.4,
+            "stagnant_classes": 1.4,
+            "borderline_classes": 1.15
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.5,
+            "stagnant_classes": 1.5,
+            "borderline_classes": 1.2
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.75,
+            "stagnant_classes": 0.75,
+            "borderline_classes": 0.8
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "lr_and_scope",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.03541050905080946,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_ssl_no_history"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "lr_and_scope",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_ssl_no_history:6"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_1102fd6e_044",
+      "state_vector": [
+        0.888889,
+        0.0,
+        0.70276,
+        0.140327,
+        0.248653,
+        0.997472,
+        0.019579,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "targeted_refinement",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.0,
+          "min_patient_sampling_floor": 0.2,
+          "augmentation_profile": "default",
+          "boundary_emphasis_weight": 0.3,
+          "unlabeled_consistency_weight": 1.0
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 1.35,
+            "stagnant_classes": 1.225,
+            "borderline_classes": 1.1
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.3,
+            "stagnant_classes": 1.2,
+            "borderline_classes": 1.1
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.78,
+            "stagnant_classes": 0.78,
+            "strong_classes": 0.9
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.02344958215575777,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "D_ssl_no_history"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "D_ssl_no_history:7"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_6bc6da65_045",
+      "state_vector": [
+        0.222222,
+        0.0,
+        0.516889,
+        0.238362,
+        0.358156,
+        0.516889,
+        0.0,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": false,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "focus_ratio": 0.45,
+          "case_hardness_gamma": 0.5,
+          "boundary_emphasis_weight": 0.35,
+          "retain_kl_weight": 0.05,
+          "unlabeled_consistency_weight": 0.5143,
+          "bcp_prob": 0.5
+        },
+        "slot_knobs": {
+          "class_sampling_weights": {
+            "weakest_classes": 2.0,
+            "stagnant_classes": 2.0
+          },
+          "class_loss_weights": {
+            "weakest_classes": 1.5,
+            "stagnant_classes": 1.5
+          },
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.7468,
+            "stagnant_classes": 0.76565,
+            "borderline_classes": 0.7845,
+            "strong_classes": 0.8064
+          }
+        },
+        "modified_families": [
+          "loss_weights",
+          "lr_and_scope",
+          "pseudo_thresholds",
+          "sampling",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 1,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": 0.05947977288690498,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "R_ssl_rule_controller"
+      ],
+      "modified_families": [
+        "loss_weights",
+        "lr_and_scope",
+        "pseudo_thresholds",
+        "sampling",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_ssl_rule_controller:1"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_7438dc65_046",
+      "state_vector": [
+        0.444445,
+        0.0,
+        0.613936,
+        0.167799,
+        0.307245,
+        0.989616,
+        0.040871,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.5714
+        },
+        "slot_knobs": {
+          "pseudo_label_class_thresholds": {
+            "weakest_classes": 0.7995,
+            "stagnant_classes": 0.7995,
+            "borderline_classes": 0.7973,
+            "strong_classes": 0.8455
+          }
+        },
+        "modified_families": [
+          "pseudo_thresholds",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 3,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.02440148987485604,
+      "m2_utility": 0.00013322534037297332,
+      "source_run_ids": [
+        "R_ssl_rule_controller"
+      ],
+      "modified_families": [
+        "pseudo_thresholds",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_ssl_rule_controller:2",
+        "R_ssl_rule_controller:3",
+        "R_ssl_rule_controller:4"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_8a50dc4a_047",
+      "state_vector": [
+        0.666667,
+        0.0,
+        0.66325,
+        0.143549,
+        0.281754,
+        0.996919,
+        0.004348,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "adaptive_training",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "unlabeled_consistency_weight": 0.7429
+        },
+        "slot_knobs": {
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.8177,
+            "strong_classes": 0.8628
+          }
+        },
+        "modified_families": [
+          "pseudo_thresholds",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.02322761454851508,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "R_ssl_rule_controller"
+      ],
+      "modified_families": [
+        "pseudo_thresholds",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_ssl_rule_controller:5"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_3de3c730_048",
+      "state_vector": [
+        0.777778,
+        0.0,
+        0.677541,
+        0.131366,
+        0.272905,
+        0.997305,
+        0.005747,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "targeted_refinement",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {
+          "retain_kl_weight": 0.15,
+          "trainable_scope": "last_encoder_and_decoder",
+          "lr_scale": 0.7,
+          "unlabeled_consistency_weight": 0.6
+        },
+        "slot_knobs": {
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.851,
+            "strong_classes": 0.865
+          }
+        },
+        "modified_families": [
+          "lr_and_scope",
+          "pseudo_thresholds",
+          "ssl_consistency_bcp"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.024369251348290627,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "R_ssl_rule_controller"
+      ],
+      "modified_families": [
+        "lr_and_scope",
+        "pseudo_thresholds",
+        "ssl_consistency_bcp"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_ssl_rule_controller:6"
+      ]
+    },
+    {
+      "template_id": "tpl_cnn_3cbbd99c_049",
+      "state_vector": [
+        0.888889,
+        0.0,
+        0.683722,
+        0.125617,
+        0.269935,
+        0.997486,
+        0.015668,
+        1.0,
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "paradigm": "cnn",
+      "is_ssl": true,
+      "stage": "targeted_refinement",
+      "role_slot_template": {
+        "action_type": "update_policy",
+        "scalar_knobs": {},
+        "slot_knobs": {
+          "pseudo_label_class_thresholds": {
+            "borderline_classes": 0.8224,
+            "strong_classes": 0.8659
+          }
+        },
+        "modified_families": [
+          "pseudo_thresholds"
+        ],
+        "source_num_classes": 3
+      },
+      "status": "CANDIDATE",
+      "evidence_count": 1,
+      "win_count": 0,
+      "rollback_count": 0,
+      "consecutive_rollbacks": 0,
+      "mean_detrended_utility": -0.02169085373005802,
+      "m2_utility": 0.0,
+      "source_run_ids": [
+        "R_ssl_rule_controller"
+      ],
+      "modified_families": [
+        "pseudo_thresholds"
+      ],
+      "last_rollback_reason": "",
+      "seen_run_episodes": [
+        "R_ssl_rule_controller:7"
+      ]
+    }
+  ]
+}

@@ -37,6 +37,7 @@ from medagent.continual_organ import (
     extract_num_classes_from_state_dict,
     has_continual_bottleneck_adapter,
 )
+from medagent.crest_v45 import DualStudentCRESTv45Hook
 from medagent.nnunet_adapter import (
     PolicyRuntimeConfig,
     compute_case_sampling_probs,
@@ -1136,6 +1137,8 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
         continual_pseudo_threshold: float = 0.75,
         continual_unbiased_ce: bool = True,
         base_checkpoint_path: str | Path | None = None,
+        use_crest_v45: bool = False,
+        crest_trace_path: str | Path | None = None,
     ) -> None:
         if backbone not in SUPPORTED_BACKBONES:
             raise ValueError(f"Unsupported backbone '{backbone}', expected one of {SUPPORTED_BACKBONES}")
@@ -1277,6 +1280,9 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
         self.peer_ds_aux_head: nn.Conv3d | None = None
         self.peer_optimizer: torch.optim.Optimizer | None = None
         self.dhc_manager: DHCWeightingManager | None = None
+        self.use_crest_v45 = bool(use_crest_v45)
+        self.crest_trace_path: Path | None = Path(crest_trace_path) if crest_trace_path is not None else None
+        self.crest_v45_hook: DualStudentCRESTv45Hook | None = None
         self.ref_anchor_network: nn.Module | None = None
         self._ref_anchor_ckpt_path: str | None = None
         self._labeled_loader: DataLoader | None = None
@@ -1286,6 +1292,8 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
         self._unlabeled_iter: Any = None
         if self.ssl_engine in ("cps", "dhc"):
             self._ensure_peer_network()
+            if self.use_crest_v45:
+                self._ensure_crest_v45_hook()
         self.base_checkpoint_path: str | None = (
             str(base_checkpoint_path) if base_checkpoint_path is not None else None
         )
@@ -1312,10 +1320,14 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
             self.optimizer = torch.optim.AdamW(
                 self.network.parameters(), lr=self.base_lr, weight_decay=self.weight_decay
             )
+        if self.crest_v45_hook is not None:
+            self.crest_v45_hook.reattach_optimizer("A", self.optimizer)
         self._sync_optimizer_lr()
 
     def configure_total_steps(self, max_steps: int) -> int:
         self.total_steps = max(1, int(max_steps))
+        if self.crest_v45_hook is not None:
+            self.crest_v45_hook.total_steps = self.total_steps
         return self.total_steps
 
     def _current_lr(self) -> float:
@@ -1392,6 +1404,36 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
                 tau=self.dhc_tau,
                 alpha=self.dhc_alpha,
             )
+
+    def _ensure_crest_v45_hook(self) -> None:
+        if not self.use_crest_v45 or self.ssl_engine not in ("cps", "dhc"):
+            return
+        self._ensure_peer_network()
+        assert self.peer_network is not None and self.peer_optimizer is not None
+        if self.crest_v45_hook is None:
+            self.crest_v45_hook = DualStudentCRESTv45Hook(
+                trace_path=self.crest_trace_path,
+                total_steps=self.total_steps,
+            )
+        if not self.crest_v45_hook._initialized:
+            patients = (
+                [str(cid) for cid in getattr(self.labeled_dataset, "case_ids", [])]
+                if self.labeled_dataset is not None
+                else None
+            )
+            self.crest_v45_hook.initialize(
+                self.network,
+                self.optimizer,
+                self.peer_network,
+                self.peer_optimizer,
+                num_classes=self.num_classes,
+                patients=patients or None,
+                total_steps=self.total_steps,
+            )
+        else:
+            self.crest_v45_hook.total_steps = self.total_steps
+            self.crest_v45_hook.reattach_optimizer("A", self.optimizer)
+            self.crest_v45_hook.reattach_optimizer("B", self.peer_optimizer)
 
     def _ensure_teacher_network(self) -> None:
         if self.ssl_engine == "none":
@@ -2057,6 +2099,13 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
             self._ensure_teacher_network()
         elif self.ssl_engine in ("cps", "dhc"):
             self._ensure_peer_network()
+        if self.use_crest_v45 and self.ssl_engine in ("cps", "dhc"):
+            self._ensure_crest_v45_hook()
+        crest = (
+            self.crest_v45_hook
+            if (self.use_crest_v45 and self.ssl_engine in ("cps", "dhc") and self.crest_v45_hook is not None)
+            else None
+        )
         continual_active = bool(self.policy_config.continual_mode or self.continual_mode)
         if (self.policy_config.retain_kl_weight > 0.0 or continual_active) and self._ref_anchor_ckpt_path:
             self.set_ref_anchor_checkpoint(self._ref_anchor_ckpt_path)
@@ -2228,15 +2277,16 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
                 return diff_w_cache
 
             with amp_ctx:
-                out_l, loss_sup, x_t_l, t_l = self._forward_supervised_loss_for_net(
-                    self.network,
-                    self.ds_aux_head,
-                    x_l,
-                    y_l_sup,
-                    aux_coarse_w=aux_coarse_w,
-                    ds_aux_w=ds_aux_w,
-                    on_main_logits=_dhc_weight_hook,
-                )
+                with crest.capture("A") if crest is not None else contextlib.nullcontext():
+                    out_l, loss_sup, x_t_l, t_l = self._forward_supervised_loss_for_net(
+                        self.network,
+                        self.ds_aux_head,
+                        x_l,
+                        y_l_sup,
+                        aux_coarse_w=aux_coarse_w,
+                        ds_aux_w=ds_aux_w,
+                        on_main_logits=_dhc_weight_hook,
+                    )
                 sup_val = float(loss_sup.detach().item())
                 sup_and_kl = loss_sup
 
@@ -2285,8 +2335,19 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
                     kl_val = float(loss_kl.detach().item())
                     sup_and_kl = sup_and_kl + float(self.policy_config.retain_kl_weight) * loss_kl
 
-            sup_and_kl.backward()
-            total_val = float(sup_and_kl.detach().item())
+            loss_a_total = sup_and_kl
+            if crest is not None:
+                loss_crest_l_a, _ = crest.compute_labeled_loss(
+                    "A",
+                    loss_sup=loss_sup,
+                    logits_l=_first_scale(out_l),
+                    labels_l=y_l_sup,
+                    patient_ids=l_keys,
+                )
+                if torch.isfinite(loss_crest_l_a):
+                    loss_a_total = loss_a_total + loss_crest_l_a
+            loss_a_total.backward()
+            total_val = float(loss_a_total.detach().item())
 
             if self.ssl_engine in ("cps", "dhc") and self.peer_network is not None:
                 with amp_ctx:
@@ -2295,19 +2356,31 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
                         if (self.ssl_engine == "dhc" and dist_w_cache is not None)
                         else None
                     )
-                    _, loss_sup_peer, _, _ = self._forward_supervised_loss_for_net(
-                        self.peer_network,
-                        self.peer_ds_aux_head,
-                        x_l,
-                        y_l,
-                        aux_coarse_w=aux_coarse_w,
-                        ds_aux_w=ds_aux_w,
-                        extra_class_weights=peer_extra_w,
+                    with crest.capture("B") if crest is not None else contextlib.nullcontext():
+                        out_l_peer, loss_sup_peer, _, _ = self._forward_supervised_loss_for_net(
+                            self.peer_network,
+                            self.peer_ds_aux_head,
+                            x_l,
+                            y_l,
+                            aux_coarse_w=aux_coarse_w,
+                            ds_aux_w=ds_aux_w,
+                            extra_class_weights=peer_extra_w,
+                        )
+                loss_peer_total = loss_sup_peer
+                if crest is not None:
+                    loss_crest_l_b, _ = crest.compute_labeled_loss(
+                        "B",
+                        loss_sup=loss_sup_peer,
+                        logits_l=_first_scale(out_l_peer),
+                        labels_l=y_l,
+                        patient_ids=l_keys,
                     )
-                loss_sup_peer.backward()
+                    if torch.isfinite(loss_crest_l_b):
+                        loss_peer_total = loss_peer_total + loss_crest_l_b
+                loss_peer_total.backward()
                 peer_sup_val = float(loss_sup_peer.detach().item())
                 sup_val = 0.5 * (sup_val + peer_sup_val)
-                total_val += peer_sup_val
+                total_val += float(loss_peer_total.detach().item())
 
             if (
                 use_ssl_flag
@@ -2317,8 +2390,10 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
             ):
                 with amp_ctx:
                     cw_vec = self._class_weight_vector(x_u_co.device)
-                    ua_logits = _first_scale(self.network(x_u_co))
-                    ub_logits = _first_scale(self.peer_network(x_u_co))
+                    with crest.capture("A") if crest is not None else contextlib.nullcontext():
+                        ua_logits = _first_scale(self.network(x_u_co))
+                    with crest.capture("B") if crest is not None else contextlib.nullcontext():
+                        ub_logits = _first_scale(self.peer_network(x_u_co))
                     if self.ssl_engine == "dhc":
                         assert self.dhc_manager is not None
                         dist_w_u = self.dhc_manager.update_dist_dw(
@@ -2346,8 +2421,17 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
                     ssl_val = float(loss_ssl.detach().item())
                     eff_cons_weight = self._compute_eff_cons_weight()
                     weighted_ssl = eff_cons_weight * loss_ssl
-                weighted_ssl.backward()
-                total_val += float(weighted_ssl.detach().item())
+                total_u_loss = weighted_ssl
+                if crest is not None:
+                    loss_crest_u, _ = crest.compute_unlabeled_dual_loss(
+                        logits_u_a=ua_logits,
+                        logits_u_b=ub_logits,
+                        step_idx=self.optimizer_steps_executed,
+                    )
+                    if torch.isfinite(loss_crest_u):
+                        total_u_loss = total_u_loss + loss_crest_u
+                total_u_loss.backward()
+                total_val += float(total_u_loss.detach().item())
             elif (
                 use_ssl_flag
                 and self.ssl_engine == "ad_mt"
@@ -2417,25 +2501,32 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
                 weighted_ssl.backward()
                 total_val += float(weighted_ssl.detach().item())
 
+            params_a = list(self.network.parameters())
             if self.ds_aux_head is not None:
-                torch.nn.utils.clip_grad_norm_(
-                    list(self.network.parameters()) + list(self.ds_aux_head.parameters()),
-                    12.0,
-                )
-            else:
-                torch.nn.utils.clip_grad_norm_(self.network.parameters(), 12.0)
+                params_a.extend(self.ds_aux_head.parameters())
+            if crest is not None:
+                params_a.extend(crest.branch_parameters("A"))
+            torch.nn.utils.clip_grad_norm_(params_a, 12.0)
             self.optimizer.step()
             if self.peer_network is not None and self.peer_optimizer is not None:
+                params_b = list(self.peer_network.parameters())
                 if self.peer_ds_aux_head is not None:
-                    torch.nn.utils.clip_grad_norm_(
-                        list(self.peer_network.parameters())
-                        + list(self.peer_ds_aux_head.parameters()),
-                        12.0,
-                    )
-                else:
-                    torch.nn.utils.clip_grad_norm_(self.peer_network.parameters(), 12.0)
+                    params_b.extend(self.peer_ds_aux_head.parameters())
+                if crest is not None:
+                    params_b.extend(crest.branch_parameters("B"))
+                torch.nn.utils.clip_grad_norm_(params_b, 12.0)
                 self.peer_optimizer.step()
             self.optimizer_steps_executed += 1
+            if crest is not None:
+                crest.record_step(
+                    step_idx=self.optimizer_steps_executed,
+                    include_u=bool(
+                        use_ssl_flag
+                        and self.ssl_engine in ("cps", "dhc")
+                        and x_u_co is not None
+                        and self.peer_network is not None
+                    ),
+                )
 
             if self.policy_config.ssl_enabled and (
                 self.teacher_network is not None
@@ -2536,6 +2627,8 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
                     for cid, cname in sorted(self.class_id_to_name.items())
                     if 0 <= int(cid) < len(diff_arr)
                 }
+        if crest is not None:
+            ssl_telemetry["crest_v45"] = crest.consume_segment_summary()
 
         return {
             "backbone": self.backbone,
@@ -2708,6 +2801,8 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
             }
         if self.dhc_manager is not None:
             payload["dhc_state"] = self.dhc_manager.state_dict()
+        if self.crest_v45_hook is not None and self.crest_v45_hook._initialized:
+            payload["crest_v45_state"] = self.crest_v45_hook.checkpoint()
         tmp = dst_path.with_name(f".tmp_{dst_path.name}")
         torch.save(payload, str(tmp))
         os.replace(tmp, dst_path)
@@ -2742,10 +2837,20 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
         if self.ds_aux_head is not None and "ds_aux_head_state_dict" in ckpt:
             self.ds_aux_head.load_state_dict(ckpt["ds_aux_head_state_dict"])
             self.ds_aux_head.to(self.device)
+        if self.ssl_engine in ("cps", "dhc"):
+            self._ensure_peer_network()
+            if self.use_crest_v45:
+                self._ensure_crest_v45_hook()
+                if (
+                    self.crest_v45_hook is not None
+                    and "crest_v45_state" in ckpt
+                    and ckpt["crest_v45_state"] is not None
+                ):
+                    self.crest_v45_hook.load_checkpoint(ckpt["crest_v45_state"])
+                    self.crest_v45_hook.to(self.device)
         if "optimizer_state_dict" in ckpt:
             self.optimizer.load_state_dict(ckpt["optimizer_state_dict"])
         if self.ssl_engine in ("cps", "dhc"):
-            self._ensure_peer_network()
             if self.peer_network is not None and "peer_network_state_dict" in ckpt:
                 self.peer_network.load_state_dict(ckpt["peer_network_state_dict"])
                 self.peer_network.to(self.device)
@@ -2824,3 +2929,8 @@ class Monai3DTrainerAdapter(BaseTrainerAdapter):
         self._unlabeled_iter = None
         if hasattr(torch, "cuda") and callable(getattr(torch.cuda, "empty_cache", None)):
             torch.cuda.empty_cache()
+
+    def close(self) -> None:
+        if self.crest_v45_hook is not None:
+            self.crest_v45_hook.close()
+        self.shutdown_dataloaders()

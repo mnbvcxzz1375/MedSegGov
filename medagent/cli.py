@@ -60,7 +60,15 @@ def _resolve_skills_root(skills_dir: str | Path | None = None) -> Path:
     cwd_skills = Path.cwd() / "skills"
     if cwd_skills.is_dir():
         return cwd_skills
-    return REPO_ROOT / "skills"
+    repo_skills = REPO_ROOT / "skills"
+    if repo_skills.is_dir():
+        return repo_skills
+    try:
+        from medseggov.resources import get_skills_dir
+
+        return get_skills_dir()
+    except Exception:
+        return repo_skills
 
 
 def _resolve_config_relative_path(raw_path: str | Path, config_path: Path) -> Path:

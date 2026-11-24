@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "medseggov"
-version = "0.9.0.dev0"
+version = "0.9.1"
 description = "Exogenous closed-loop training, distillation, TTA, and anatomical governance for 2D/3D medical image segmentation"
 readme = "README.md"
 license = {text = "Apache-2.0"}
@@ -84,8 +84,19 @@ Issues = "https://github.com/mnbvcxzz1375/MedSegGov/issues"
 medseggov = "medseggov.cli:main"
 medagent = "medagent.cli:main"
 
+[tool.setuptools]
+include-package-data = true
+
 [tool.setuptools.packages.find]
 include = ["medseggov*", "medagent*"]
+
+[tool.setuptools.package-data]
+medseggov = [
+    "assets/*.json",
+    "assets/skills/*.md",
+    "assets/skills/*/*.md",
+    "assets/skills/*/*/*.md",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

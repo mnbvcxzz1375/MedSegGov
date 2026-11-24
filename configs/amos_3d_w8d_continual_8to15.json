@@ -1,0 +1,215 @@
+{
+  "protocol_id": "amos_3d_w8d_continual_8to15",
+  "dataset_name": "AMOS-22 Incremental New-Organ CT (8 Old -> +7 New = 15 Organs)",
+  "num_classes": 16,
+  "old_num_classes": 9,
+  "old_class_ids": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "new_class_ids": [
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ],
+  "class_id_to_name": {
+    "1": "Spleen",
+    "2": "RightKidney",
+    "3": "LeftKidney",
+    "4": "Gallbladder",
+    "5": "Esophagus",
+    "6": "Liver",
+    "7": "Stomach",
+    "8": "Aorta",
+    "9": "Postcava",
+    "10": "Pancreas",
+    "11": "RightAdrenal",
+    "12": "LeftAdrenal",
+    "13": "Duodenum",
+    "14": "Bladder",
+    "15": "Prostate_Uterus"
+  },
+  "old_organ_names": [
+    "Spleen",
+    "RightKidney",
+    "LeftKidney",
+    "Gallbladder",
+    "Esophagus",
+    "Liver",
+    "Stomach",
+    "Aorta"
+  ],
+  "new_organ_names": [
+    "Postcava",
+    "Pancreas",
+    "RightAdrenal",
+    "LeftAdrenal",
+    "Duodenum",
+    "Bladder",
+    "Prostate_Uterus"
+  ],
+  "distance_unit": "voxels",
+  "spacing_mm": [
+    1.0,
+    1.0,
+    1.0
+  ],
+  "nsd_tolerance_mm": 2.0,
+  "exclude_asd": true,
+  "n_boot": 2000,
+  "data_root": "./data/amos",
+  "backbone": "nnunet_resenc_3d",
+  "in_channels": 1,
+  "patch_size": [
+    96,
+    96,
+    64
+  ],
+  "batch_size": 2,
+  "base_lr": 0.001,
+  "weight_decay": 0.0001,
+  "lr_scheduler": "poly",
+  "lr_warmup_steps": 0,
+  "deep_supervision": true,
+  "enable_mirror_tta": false,
+  "anatomical_flip_guard": "auto",
+  "sw_batch_size": 4,
+  "sw_overlap": 0.25,
+  "num_workers": 6,
+  "pin_memory": true,
+  "persistent_workers": true,
+  "prefetch_factor": 3,
+  "eval_workers": 6,
+  "seed": 1234,
+  "step0_base_steps": 10000,
+  "max_steps": 8000,
+  "warmup_steps": 0,
+  "segment_steps": 1000,
+  "budget": {
+    "total_steps": 8000,
+    "segment_steps": 1000,
+    "min_warmup_steps": 0,
+    "refinement_reserved_steps": 3000,
+    "plateau_gated_refinement": false,
+    "max_boundary_emphasis_weight": 0.3,
+    "max_focus_ratio": 0.3,
+    "enable_shifted_dev_audit": false,
+    "enable_train_monitor_gap": false,
+    "use_label_free_dev_proxy": false,
+    "max_refinement_ratio": 0.5,
+    "min_improvement_for_extension": 0.002,
+    "protection_epsilon_default": 0.02,
+    "protection_epsilon_dice": {
+      "Spleen": 0.02,
+      "RightKidney": 0.02,
+      "LeftKidney": 0.02,
+      "Gallbladder": 0.02,
+      "Esophagus": 0.02,
+      "Liver": 0.02,
+      "Stomach": 0.02,
+      "Aorta": 0.02
+    },
+    "max_same_focus_streak": 3,
+    "continual_mode": true,
+    "continual_old_num_classes": 9,
+    "continual_pseudo_threshold": 0.75,
+    "continual_unbiased_ce": true,
+    "disable_debate": false,
+    "disable_causal_memory": false,
+    "disable_rollback": false
+  },
+  "llm_agent": {
+    "provider": "bailian_token_plan",
+    "base_url": "https://api.openai.com/v1",
+    "model": "deepseek-v4.1-flash-1017",
+    "api_key_env": "MEDAGENT_API_KEY",
+    "max_tokens": 4096,
+    "temperature": 0.2,
+    "timeout_seconds": 90.0,
+    "dynamic_card_routing": true,
+    "enable_single_turn_debate": true,
+    "reasoning_effort": null
+  },
+  "default_arms": [
+    "naive_finetune",
+    "fixed_mib_kd",
+    "medagent_continual_gov"
+  ],
+  "arms": {
+    "naive_finetune": {
+      "display_name": "Naive-FineTune (Catastrophic Forgetting Baseline)",
+      "continual_mode": false,
+      "continual_unbiased_ce": false,
+      "retain_kl_weight": 0.0,
+      "trainable_scope": "all",
+      "uses_planner": false,
+      "enable_organ_graph": false,
+      "budget_overrides": {
+        "continual_mode": false,
+        "continual_unbiased_ce": false,
+        "disable_rollback": true,
+        "disable_debate": true,
+        "disable_causal_memory": true
+      }
+    },
+    "fixed_mib_kd": {
+      "display_name": "Fixed-MiB+KD+Pseudo (Static Continual Baseline)",
+      "continual_mode": true,
+      "continual_unbiased_ce": true,
+      "retain_kl_weight": 0.75,
+      "trainable_scope": "all",
+      "uses_planner": false,
+      "enable_organ_graph": false,
+      "budget_overrides": {
+        "continual_mode": true,
+        "continual_old_num_classes": 9,
+        "continual_pseudo_threshold": 0.75,
+        "continual_unbiased_ce": true,
+        "disable_rollback": true,
+        "disable_debate": true,
+        "disable_causal_memory": true
+      }
+    },
+    "medagent_continual_gov": {
+      "display_name": "MedAgent-ContinualGov (Two-Stage Plasticity-Stability + Rollback)",
+      "continual_mode": true,
+      "continual_unbiased_ce": true,
+      "trainable_scope": "adapter_and_heads",
+      "uses_planner": true,
+      "enable_organ_graph": true,
+      "budget_overrides": {
+        "continual_mode": true,
+        "continual_old_num_classes": 9,
+        "continual_pseudo_threshold": 0.75,
+        "continual_unbiased_ce": true,
+        "disable_rollback": false,
+        "disable_debate": false,
+        "disable_causal_memory": false
+      }
+    }
+  },
+  "paired_bootstrap_contrasts": [
+    [
+      "medagent_continual_gov",
+      "naive_finetune"
+    ],
+    [
+      "medagent_continual_gov",
+      "fixed_mib_kd"
+    ],
+    [
+      "fixed_mib_kd",
+      "naive_finetune"
+    ]
+  ]
+}
